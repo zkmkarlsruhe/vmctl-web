@@ -1,0 +1,66 @@
+---
+// Chapter layout: reading-path sidebar (current chapter highlighted),
+// article header from chapters.ts, body via slot, Previous/Next pager.
+import Base from './Base.astro';
+import { CH, APP } from '../chapters';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const i = CH.findIndex((c) => c.slug === slug);
+const c = CH[i];
+const prev = i > 0 ? CH[i - 1] : null;
+const next = i < CH.length - 1 ? CH[i + 1] : null;
+const plainNav = c.nav.replace('&amp;', '&');
+---
+
+<Base title={`${plainNav} — vmctl`} description={c.desc}>
+  <div class="layout">
+    <aside class="toc">
+      <div class="toc-title">Reading path</div>
+      <ol>
+        {CH.map((ch) => (
+          <li class={ch.slug === slug ? 'current' : undefined}>
+            <a href={`/${ch.slug}/`} set:html={ch.nav} />
+          </li>
+        ))}
+      </ol>
+      <div class="toc-foot">
+        <a href="/">&uarr; Overview</a> &middot; <a href={APP}>Workbench &nearr;</a>
+      </div>
+    </aside>
+    <main class="content">
+      <article class="article">
+        <p class="eyebrow">Chapter {i + 1} <span class="step">&middot; {i + 1} of {CH.length}</span></p>
+        <h1 class="title" set:html={c.title} />
+        <p class="standfirst" set:html={c.stand} />
+        <slot />
+        <nav class="pager">
+          {prev ? (
+            <a class="prev" href={`/${prev.slug}/`}>
+              <div class="dir">&larr; Previous</div>
+              <div class="ttl" set:html={prev.nav} />
+            </a>
+          ) : (
+            <a class="prev" href="/">
+              <div class="dir">&larr; Previous</div>
+              <div class="ttl">Welcome</div>
+            </a>
+          )}
+          {next ? (
+            <a class="next" href={`/${next.slug}/`}>
+              <div class="dir">Next &rarr;</div>
+              <div class="ttl" set:html={next.nav} />
+            </a>
+          ) : (
+            <a class="next" href={APP}>
+              <div class="dir">Next &rarr;</div>
+              <div class="ttl">Open the workbench &nearr;</div>
+            </a>
+          )}
+        </nav>
+      </article>
+    </main>
+  </div>
+</Base>

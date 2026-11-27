@@ -1,0 +1,79 @@
+---
+// exhibition.vmctl.org — pillar layout. Mirrors hub Base.astro; content ported
+// from vmctl-web/site-src/build_exhibition.py (framed-artwork mark, gallery-green
+// accent). evmctl is published (MIT, on GitHub since 2025-12-09), so no alpha tag.
+import '@vmctl/theme/styles/base.css';
+import Fonts from '@vmctl/theme/components/Fonts.astro';
+import Masthead from '@vmctl/theme/components/Masthead.astro';
+import Footer from '@vmctl/theme/components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+
+// evmctl mark: a framed artwork (gallery green — per-subdomain accent scheme).
+const LOGO =
+  '<svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+  '<rect x="6" y="6" width="20" height="20" rx="1.5"/>' +
+  '<rect x="10" y="10" width="12" height="12" rx="1"/>' +
+  '<line x1="16" y1="6" x2="16" y2="2.5" stroke-linecap="round"/></svg>';
+
+const FAVICON =
+  "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'" +
+  "%20fill='none'%20stroke='%232f6f57'%20stroke-width='2'%3E" +
+  "%3Crect%20x='6'%20y='6'%20width='20'%20height='20'%20rx='1.5'/%3E" +
+  "%3Crect%20x='10'%20y='10'%20width='12'%20height='12'%20rx='1'/%3E" +
+  "%3Cline%20x1='16'%20y1='6'%20x2='16'%20y2='2.5'%20stroke-linecap='round'/%3E%3C/svg%3E";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <Fonts />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="author" content="Marc Schütze" />
+    <link rel="icon" type="image/svg+xml" href={FAVICON} />
+    <style>
+      :root { --accent: #2f6f57; --accent-hover: #245645; --accent-soft: #e8f2ee; }
+      @media (prefers-color-scheme: dark) {
+        :root { --accent: #7fc0a5; --accent-hover: #9ed1bb; --accent-soft: #102820; }
+      }
+    </style>
+  </head>
+  <body>
+    <Masthead brand="evmctl" sub="exhibition-vm-controller" logoHtml={LOGO} status="published">
+      <a href="/">Overview</a>
+      <a href="https://vmctl.org">vmctl.org</a>
+      <a href="https://autopsy.vmctl.org">Autopsy</a>
+      <a href="https://research.vmctl.org">Research</a>
+      <a href="https://docs.vmctl.org">Docs</a>
+      <a class="signin" href="/get-it/">Get it &rarr;</a>
+    </Masthead>
+    <slot />
+    <Footer>
+      <Fragment slot="links">
+        <a href="https://vmctl.org">vmctl.org</a><a href="https://autopsy.vmctl.org">Autopsy</a>
+        <a href="https://research.vmctl.org">Research</a><a href="https://docs.vmctl.org">Docs</a>
+        <a href="https://research.vmctl.org/whitepaper.pdf">Whitepaper</a>
+        <a href="https://github.com/zkmkarlsruhe/exhibition-vm-controller">Code</a>
+        <a href="https://vmctl.org/contribute/">Get involved</a>
+      </Fragment>
+      <Fragment slot="legal">
+        <a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a>
+      </Fragment>
+      <Fragment slot="copy">
+        &copy; 2026 <a href="https://zkm.de">ZKM&#160;|&#160;Zentrum für Kunst und Medien Karlsruhe</a>.
+        evmctl is a <strong>ZKM open-source project</strong> (MIT, DOI&#160;10.5281/zenodo.18652760),
+        developed by Marc Schütze. Part of the vmctl family.
+        <a href="mailto:hello@vmctl.org">hello@vmctl.org</a>.
+      </Fragment>
+    </Footer>
+  </body>
+</html>

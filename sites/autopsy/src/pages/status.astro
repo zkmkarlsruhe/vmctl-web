@@ -1,0 +1,63 @@
+---
+import Chapter from '../layouts/Chapter.astro';
+---
+
+<Chapter
+  num={6}
+  title="Where it stands"
+  description="The service runs today and has taken a real work end to end. Broadening runtime coverage and the web / net.art case are in active development — and the single most useful thing you can contribute is an example artwork."
+>
+  <h1 class="title">Where it stands, and how to help</h1>
+  <p class="standfirst">The service runs today and has taken a real work end to end. Broadening
+  runtime coverage and the web / net.art case are in active development &mdash; and the
+  single most useful thing you can contribute is an example artwork.</p>
+
+  <p class="lead-cap">artwork-autopsy is real and running, and mid-build &mdash;
+  <span class="badge">published alpha</span>. The standalone service, the deterministic static core,
+  the per-runtime deep-readers, the composition of several runtime modules when one work leans on more
+  than one runtime, the AI analyst, and the structured proposal &mdash; a machine-readable plan with
+  layers, suggestions, fidelity risks, and a verdict &mdash; are <strong>working</strong>; the service runs
+  packaged in Docker today &mdash; a container format that runs the same on any machine &mdash; and
+  has taken a real born-digital work all the way from upload, through the preflight pause, the
+  static core, the deep-readers, and one analyst session, to a reasoned picture of the machine,
+  software, and network it needs.</p>
+
+  <h2>In active development</h2>
+  <ul>
+    <li><strong>Broadening runtime coverage</strong> &mdash; more deep-readers in the catalogue.</li>
+    <li>The <strong>web / net.art case, deepened</strong> &mdash; enumerating a page&rsquo;s plugin
+    embeds and delegating to each, with a period browser, every plugin, and a serve-from-archive
+    proxy. The highest-leverage case in the collection.</li>
+    <li>The <strong>re-eval judge</strong> &mdash; an independent grader of how honestly the analyst
+    reports what it does not know, kept separate so it never marks its own homework.</li>
+  </ul>
+  <p>Scope: today the tool reasons its way to a host/guest/network picture and writes it out as a
+  structured proposal; the web / net.art composition case and the independent grading of the analyst
+  are still being built. No overclaiming.</p>
+
+  <h2>How to help</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="head"><span class="no"></span><h3>Send an example artwork &mdash; the highest-leverage help</h3></div>
+      <p>The tool gets sharper with every real work it sees. Bundle an artwork as a single zip with
+      a short top-level description &mdash; title, artist, year, the runtime you believe it uses,
+      the intended host OS / display / peripherals, and how it was meant to behave. That description
+      becomes a trusted, human-authored prior for the analysis. We <strong>never destroy the
+      original</strong>; please confirm you hold the rights to share. Write to
+      <a href="mailto:hello@vmctl.org">hello@vmctl.org</a>.</p>
+    </div>
+    <div class="step">
+      <div class="head"><span class="no"></span><h3>Add a runtime module</h3></div>
+      <p>A runtime is expert knowledge expressed as data &mdash; a catalogue entry with byte
+      signatures, a decompiler, an ordered environment recipe, and the dead servers to stand in for.
+      Adding or sharpening one needs no changes to the engine; the
+      <a href="/under-the-hood/">under-the-hood</a> chapter shows the shape.</p>
+    </div>
+  </div>
+
+  <div class="note"><span class="lbl">Get involved</span> The full contribution guide &mdash;
+  example artworks, runtime modules, testing, partnering &mdash; lives on the
+  <a href="https://vmctl.org/contribute/">vmctl family hub</a>. The analysis tool also appears as a
+  chapter on the <a href="https://research.vmctl.org">research site</a>, in the context of the
+  workbench it feeds.</div>
+</Chapter>

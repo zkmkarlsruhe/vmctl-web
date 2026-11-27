@@ -1,0 +1,156 @@
+---
+import Chapter from '../layouts/Chapter.astro';
+---
+
+<Chapter
+  num={5}
+  title="Under the hood"
+  description="Optional reading for implementers and contributors. How a legacy runtime is captured as data rather than code, how the analysis stays organised internally, and the engineering rules that keep the whole thing honest."
+>
+  <h1 class="title">Under the hood &mdash; for builders</h1>
+  <p class="standfirst">Optional reading for implementers and contributors. How a legacy runtime is
+  captured as data rather than code, how the analysis stays organised internally, and the
+  engineering rules that keep the whole thing honest.</p>
+
+  <p class="lead-cap">This chapter is for people who want to <em>build</em> on the tool or
+  contribute to it &mdash; if you just want to use it, you can skip it. It opens the hood on three
+  things: how new runtime knowledge gets added as data, how the analysis keeps itself organised as
+  it works, and the discipline that holds it all together.</p>
+
+  <h2>Runtimes are data, not code</h2>
+  <p>A born-digital work might depend on Director, Java, Flash, QuickTime, VRML &mdash; or, more
+  often, <em>several at once</em>: a web page that embeds a 3D plugin that calls a backend that is
+  long gone. So each runtime is captured as an expert <strong>module</strong>, and a module is a row
+  of <strong>data</strong> &mdash; not a branch of code. Growing the tool&rsquo;s coverage means
+  adding catalogue entries, not rewriting the engine.</p>
+  <p>The catalogue today covers <strong>twenty-six runtimes</strong> &mdash; Director, Flash,
+  Authorware, Java, QuickTime, DVD-Video, VRML&nbsp;/&nbsp;X3D, native&nbsp;Windows&nbsp;(PE), .NET,
+  classic&nbsp;Mac, Mac&nbsp;OS&nbsp;X native programs, HyperCard, HyperStudio, web&nbsp;/&nbsp;HTML,
+  DOS, console&nbsp;/&nbsp;handheld ROMs, interpreted scripts (Perl&nbsp;/ Python&nbsp;/ Ruby&nbsp;/
+  shell), Amiga, Max/MSP, Anyflo, ScummVM-engine multimedia, modern&nbsp;web, Firefox&nbsp;extensions,
+  Safari&nbsp;extensions, <strong>Pulse3D</strong> and Unity &mdash; plus a fallback module for
+  anything none of them recognises. Two of those, <strong>Pulse3D</strong> and
+  <strong>VRML</strong>, are exactly the ecosystems behind the Eden.Garden case on the
+  <a href="https://research.vmctl.org">research site</a> &mdash; the kind of dead plugin these
+  modules exist to recognise.</p>
+  <p><strong>Not only legacy.</strong> Modern web art has the same shape &mdash; a runtime frozen at
+  one moment, servers that may already be gone &mdash; so the same machinery reaches it too. An
+  <strong>Electron application</strong> is unpacked to its Chromium&nbsp;+&nbsp;Node runtime and
+  pinned to the version it bundles; a <strong>browser extension</strong> is read across its format
+  eras. The preservation problem is identical; only the decade differs.</p>
+  <p>Those runtimes that must be <em>decompiled</em> to be legible pair their catalogue entry with a
+  <strong>deep-reader</strong> &mdash; the decompiler or disassembler that turns the runtime back
+  into something readable for the analyst; the rest ride the generic readers. What the deep-readers
+  cover today:</p>
+
+  <div class="deflist">
+    <div class="row"><dt>Director / Lingo</dt><dd>ProjectorRays &mdash; including carving the embedded movie out of a packaged Windows projector <code>.exe</code>.</dd></div>
+    <div class="row"><dt>Java</dt><dd>JADX / CFR &mdash; bytecode back to readable sources.</dd></div>
+    <div class="row"><dt>.NET</dt><dd>ilspycmd &mdash; CIL assemblies back to C#.</dd></div>
+    <div class="row"><dt>Flash</dt><dd>JPEXS&nbsp;FFDec &mdash; ActionScript and the SWF tag stream, with every <code>navigateToURL</code>/<code>getURL</code> call site.</dd></div>
+    <div class="row"><dt>Native programs</dt><dd>Ghidra &mdash; disassembly and decompilation of Windows and DOS programs (PE), Linux binaries (ELF) and Mac OS&nbsp;X programs (Mach-O).</dd></div>
+    <div class="row"><dt>Amiga</dt><dd>Ghidra &mdash; AmigaDOS programs (68k HUNK format), through the same decompiler as the native path.</dd></div>
+    <div class="row"><dt>Unity</dt><dd>AssetRipper &mdash; engine version, scripting backend and the managed scripts, which then go on to the .NET reader.</dd></div>
+    <div class="row"><dt>HyperCard &middot; HyperStudio</dt><dd>readers for the stack formats: cards, buttons, scripts and the files a stack refers to.</dd></div>
+    <div class="row"><dt>Server and script code</dt><dd>PHP, shell and other source code read for what it calls, includes and runs.</dd></div>
+    <div class="row"><dt>Anything unrecognised</dt><dd>a generic fallback that still extracts strings, addresses, and structure &mdash; flagged, never a confident wrong answer.</dd></div>
+  </div>
+
+  <h3>The detection ladder</h3>
+  <p>When a work does not declare what it needs, identification climbs a ladder from weakest signal
+  to strongest:</p>
+  <div class="deflist">
+    <div class="row"><dt>Extension</dt><dd>A cheap first guess &mdash; low confidence on its own.</dd></div>
+    <div class="row"><dt>Magic bytes</dt><dd>Identifying byte patterns at known positions inside the file &mdash; high confidence (e.g. Director&rsquo;s RIFX/XFIR, Java&rsquo;s <code>CAFEBABE</code>).</dd></div>
+    <div class="row"><dt>Container</dt><dd>Structural signals &mdash; RIFF / ZIP / PE-directory / atom four-character codes.</dd></div>
+    <div class="row"><dt>Embedded strings</dt><dd>Signatures that pin a packaged projector or runtime executable.</dd></div>
+  </div>
+  <p>A curator&rsquo;s declared runtime, or a known one from a knowledge base, is treated as a
+  <strong>human-authority prior</strong> &mdash; it outranks the model, though the bytes can still
+  raise a conflict for a person to resolve.</p>
+
+  <h3>Modules compose; the open world stays open</h3>
+  <p>When several modules match, their analysis plans union, their environment recipes merge in
+  host&rarr;guest&rarr;network order, and their fidelity notes concatenate. When <em>nothing</em>
+  matches, an open-world <code>_fallback</code> degrades to a flagged <strong>needs-human</strong>
+  guess at the lowest authority &mdash; never a confident wrong answer. As a collection&rsquo;s
+  &ldquo;zoo&rdquo; of works grows, the catalogue grows (data), so the approach compounds instead of
+  resetting per artwork.</p>
+
+  <h3>The shape of a module</h3>
+  <p>Adding or sharpening support for a runtime is one catalogue entry that co-locates everything
+  needed to identify, analyse, re-run, and conserve it:</p>
+  <pre><code>- name: &lt;human label&gt;
+  id: &lt;stable dispatch key&gt;          # also the declared-runtime alias target
+  aliases: [...]                     # strings a curator/KB may use
+  magic_bytes: [&lbrace;offset, hex, ascii, note&rbrace;]   # byte signatures (high confidence)
+  container: &lbrace;...&rbrace;                   # RIFF / ZIP / PE-dir / atom 4cc
+  era_os_hint: &lbrace;eras, base_vm&rbrace;       # era &rarr; base-OS class (feeds suggestions)
+  analysis_plan: [&lbrace;tool, action, extract&rbrace;]    # runtime-specific deep read
+  env_recipe: [&lbrace;layer, step&rbrace;]        # ORDERED: base-OS &rarr; player &rarr; deps &rarr; config
+  re_runner: &lbrace;modern: [...], original: [...]&rbrace; # engines (Ruffle / X_ITE / &hellip;)
+  fidelity_notes: [&lbrace;layer, risk&rbrace;]    # identity-defining experiential risks
+  known_endpoints: [&lbrace;host, use, status&rbrace;]      # the runtime's dead servers &rarr; proxy</code></pre>
+
+  <div class="note"><span class="lbl">Two rules every module keeps</span> <strong>Parse, never
+  execute</strong> &mdash; detection reads bytes and headers; it never runs the artwork. And
+  <strong>modify the environment, not the art</strong> &mdash; the recipe builds the environment
+  <em>around</em> the work; the work itself is never patched.</div>
+
+  <h2>How the analysis stays organised &mdash; the RunGraph</h2>
+  <p>Before any model runs, the static core builds a <strong>RunGraph</strong> &mdash; typed nodes
+  (entry, binary, runtime, data, config, network) joined by typed edges (imports, reads, contains,
+  connects). Findings <em>attach to nodes</em> rather than piling up loose, so a fact is discovered
+  once, not re-derived. The graph is the analyst&rsquo;s map: it navigates those nodes to decide
+  what deserves a close read, its completeness gives the &ldquo;done&rdquo; check something concrete
+  to measure, and it is exported as JSON, a diagram in the report, and an interactive flow viewer in
+  the web UI &mdash; node boxes and wires, laid out left to right, so a person can follow the same
+  map the analyst walked.</p>
+
+  <figure class="fig">
+    <div class="frame shot">
+      <img
+        src="/figures/flow-graph-viewer.png"
+        alt="The interactive flow viewer showing a real work's run-graph: 328 nodes and 545 links — asset, data, network, and behaviour nodes as coloured boxes wired left to right on a dark canvas, with view controls and a selection panel at the sides."
+        width="1600"
+        height="1000"
+        loading="lazy"
+      />
+    </div>
+    <figcaption><span class="num">Figure 1.</span> The RunGraph as the researcher sees it in the
+    web UI.</figcaption>
+  </figure>
+
+  <h2>The engineering discipline</h2>
+  <p>Ports-and-adapters, with a framework-free domain core and a continuous-integration import-ban
+  guarding the boundary so the core never grows a dependency on the plumbing. A simple HTMX web UI
+  (switchable off in fleet mode) and a REST API over one core. Work is scheduled through a
+  <strong>Postgres job store</strong> &mdash; one row per job, claimed with
+  <code>FOR UPDATE SKIP LOCKED</code> and kept alive by a heartbeat, so two runners can never take
+  the same job and a healthy multi-hour analysis is never stolen for going quiet. Each claimed job
+  runs as its own <strong>subprocess</strong>: all the analysis happens in the child, so a crash,
+  hang, or out-of-memory kills that one job, never the loop &mdash; and scaling is just more
+  runners. A LiteLLM seam (standalone <em>or</em> a fleet gateway) reaches fast and deep model tiers
+  by a swappable alias. MIT-licensed, intended for open release so others can build on it.</p>
+
+  <figure class="fig">
+    <div class="frame">
+      <img
+        src="/figures/cli-run-phases.png"
+        alt="Terminal output of one analysis run: the autopsy analyze command followed by the phase trace — static scan, orient, dispatch to five modules, code semantics, deep-read converging after one round, causal analysis, network scoping, the analyst session — with three deep-read rounds converging, ending in the green verdict line 'done: gate PASS' and the path to the reports."
+        width="1152"
+        height="649"
+        loading="lazy"
+      />
+    </div>
+    <figcaption><span class="num">Figure 2.</span> The same engine, driven from a terminal &mdash;
+    the only developer-facing image on this site.</figcaption>
+  </figure>
+
+  <h2>One engine, two jobs</h2>
+  <p>The same loop also runs in reverse. Pointed at a catalogue of <em>known</em> legacy-runtime
+  tools rather than an unknown artwork, it fills in their metadata automatically &mdash; the model
+  proposes, a human reviews
+  (stub&nbsp;&rarr;&nbsp;draft&nbsp;&rarr;&nbsp;reviewed&nbsp;&rarr;&nbsp;published). Same engine,
+  lower risk, immediate payoff.</p>
+</Chapter>

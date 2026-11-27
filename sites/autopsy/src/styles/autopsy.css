@@ -1,0 +1,25 @@
+/* autopsy.css — only what base.css lacks for the pillar site:
+   the honest status badge and the screenshot placeholder frame.
+   Everything else (toc, pager, cover, deflist, note, steps, layerfig)
+   comes from @vmctl/theme base.css. */
+
+/* honest status label (design element, not decoration) */
+.badge {
+  display: inline-block;
+  font-family: var(--sans); font-weight: 700; font-size: 11px;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink); background: var(--accent-soft);
+  border: 1px solid var(--rule-strong); border-radius: 4px;
+  padding: 2px 7px 1px; line-height: 1.5;
+}
+
+/* image placeholder inside figure.fig .frame until real shots land */
+.ph {
+  aspect-ratio: 16 / 9;
+  display: grid; place-items: center;
+  border: 1px dashed var(--rule-strong); border-radius: 4px;
+  color: var(--ink-faint);
+  font-family: var(--sans); font-size: .82rem; text-align: center;
+  padding: 1rem;
+}
+.ph.small { aspect-ratio: 3 / 2; }

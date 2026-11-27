@@ -1,0 +1,75 @@
+---
+// Cover / pillar home — ported from build.py render_cover(), reworked to open
+// with what the tool IS in plain museum language (style rule: no unexplained
+// terms of art; the reading path stays the spine of the site).
+import Base from '../layouts/Base.astro';
+import Fig from '../components/Fig.astro';
+import { CH, HUB } from '../chapters';
+---
+
+<Base
+  title="vmctl — Keeping born-digital art alive"
+  description="The Research VM Controller: a workbench, used in an ordinary web browser, for bringing born-digital artworks back to life and understanding them well enough to conserve them. A guided introduction — no prior knowledge assumed."
+>
+  <main class="content">
+    <div class="cover">
+      <div class="cover-hero">
+        <div class="cover-text">
+          <p class="kicker">The research part of the vmctl family</p>
+          <h1>Keeping born-digital art alive</h1>
+          <p class="abstract">
+            The <strong>Research VM Controller</strong> is a workbench for bringing born-digital
+            artworks back to life &mdash; used from an ordinary web browser, no installation needed.
+            Much contemporary art exists only as software, built for operating systems, plugins, and
+            servers that are now gone. The workbench rebuilds the old computer such a work needs as a
+            <em>virtual machine</em> (a complete computer running as software inside a modern one), so a
+            researcher can open the work up, watch it run, and understand it well enough to conserve
+            it. It is one member of the <a href={HUB}>vmctl</a> family of open tools.
+          </p>
+          <p class="abstract">
+            The approach behind the family is <strong>agentic restoration</strong>: AI
+            <em>agents</em> &mdash; programs that work through a task step by step, deciding for
+            themselves what to look at next &mdash; do the understanding and drive the revival, under
+            a researcher&rsquo;s eye. That stops at the gallery door. What a museum finally shows is a
+            fixed, unchanging machine with no AI running inside it, so the work behaves the same on
+            the first morning of an exhibition and on the hundredth.
+          </p>
+          <p class="byline">
+            An official <strong>ZKM open-source project</strong>, developed by
+            <strong><a href="https://zkm.de">Marc Schütze</a></strong> at ZKM, building on ZKM&rsquo;s open-source
+            exhibition-vm-controller.<br />A guided introduction for artists, conservators, researchers,
+            and students &mdash; no prior knowledge assumed.
+          </p>
+          <a class="start-btn" href="/problem/">Start reading</a>
+          <a class="btn-dl" href={`${HUB}/contribute/`} style="margin-left:.6rem">Get involved</a>
+          <p class="microcopy">Access to the workbench at <code>app.vmctl.org</code> is by invitation &mdash; ask via
+          <a href="mailto:hello@vmctl.org">hello@vmctl.org</a>.</p>
+        </div>
+        <div class="cover-fig">
+          <Fig
+            n={1}
+            src="exhibition-hall.jpg"
+            alt="The exhibition Choose Your Filter! at ZKM, Karlsruhe (2025) — where the tools behind vmctl were built and proven over six months of daily operation."
+          >
+            The exhibition <em>Choose Your Filter!</em> at ZKM, Karlsruhe (2025) &mdash; where the tools
+            behind vmctl were built and proven over six months of daily operation.
+          </Fig>
+        </div>
+      </div>
+      <div class="path">
+        <h2>The reading path &mdash; {CH.length} short chapters</h2>
+        <div class="grid">
+          {CH.map((c, i) => (
+            <a class="pe" href={`/${c.slug}/`}>
+              <span class="n">{i + 1}</span>
+              <span class="x">
+                <span class="t" set:html={c.nav} />
+                <span class="d" set:html={c.desc ?? c.title} />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>

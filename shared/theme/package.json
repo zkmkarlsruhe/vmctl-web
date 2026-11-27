@@ -1,0 +1,12 @@
+{
+  "name": "@vmctl/theme",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./styles/base.css": "./styles/base.css",
+    "./components/*": "./components/*",
+    "./fonts/*": "./fonts/*",
+    "./zkm-logo.svg": "./zkm-logo.svg"
+  }
+}

@@ -1,0 +1,50 @@
+---
+import Chapter from '../layouts/Chapter.astro';
+import Fig from '../components/Fig.astro';
+---
+
+<Chapter slug="golden-images">
+  <p class="lead-cap">Every research project starts from a ready-made period computer that is known to work. In the
+  workbench these are called <strong>golden images</strong> (or master images): a sealed, read-only template of a period
+  operating system that has been verified &mdash; it boots clean at full resolution, with real accelerated drivers and
+  the period-correct tools of its era. You never edit it &mdash; you make instant clones from it.</p>
+  <Fig
+    n={1}
+    src="golden-win7.png"
+    shot
+    alt="A verified Windows 7 golden base — booted, activated, drivers in place, ready to clone."
+  >
+    A verified Windows&nbsp;7 golden base &mdash; booted, activated, drivers in place, ready to clone.
+  </Fig>
+  <h2>What &ldquo;golden&rdquo; means</h2>
+  <ul>
+    <li><strong>Verified</strong> &mdash; tested and confirmed to boot and run, with build evidence kept in the repository.</li>
+    <li><strong>Reproducible</strong> &mdash; given <em>period-appropriate emulated hardware</em>, so the image behaves the
+    same on any host and into the future.</li>
+    <li><strong>Sealed</strong> &mdash; read-only; your changes live in a separate copy-on-write layer, never in the master.</li>
+  </ul>
+  <h2>Instant clones &mdash; copy-on-write</h2>
+  <p>A new VM is a thin layer stacked on the shared master: it reads through to the master for anything it hasn&rsquo;t
+  changed, and only the changes take space. Creating one is near-instant and nearly free in disk terms, so a whole class
+  can each run their own VM over one master. The real budget is memory and CPU for the VMs switched on at once &mdash; a
+  Windows&nbsp;XP guest is comfortable in 1&ndash;2&nbsp;GB.</p>
+  <Fig
+    n={2}
+    src="golden-mac9.png"
+    shot
+    alt="A Mac OS 9.2 golden desktop on emulated PowerPC — now driven by an in-guest agent (a small helper program inside the virtual machine that the workbench can talk to), written in the era's MacPython."
+  >
+    A Mac&nbsp;OS&nbsp;9.2 golden desktop on emulated PowerPC &mdash; now driven by an <em>in-guest
+    agent</em>: a small helper program inside the virtual machine that the workbench and its AI assistant
+    can talk to, here written in the era&rsquo;s MacPython.
+  </Fig>
+  <h2>Operating-system coverage</h2>
+  <table class="cov"><thead><tr><th>Status</th><th>Operating systems</th></tr></thead><tbody>
+    <tr><td><strong>Works today</strong></td><td>Windows&nbsp;98&nbsp;SE &middot; Windows&nbsp;2000 &middot; Windows&nbsp;XP &middot; Windows&nbsp;7 &middot; Windows&nbsp;8.1 &middot; Windows&nbsp;10 (22H2) &middot; Windows&nbsp;11 &mdash; each with an in-guest agent &middot; Mac&nbsp;OS&nbsp;9.2.2 (PowerPC), with a MacPython in-guest agent &middot; Mac&nbsp;OS&nbsp;X&nbsp;10.4 Tiger (PowerPC) &middot; Mac&nbsp;OS&nbsp;X&nbsp;10.6 Snow Leopard (Intel) &middot; System&nbsp;7.5.3 on an emulated Quadra&nbsp;800 (68k), with an in-guest agent &mdash; it runs <em>Doors of Perception</em> &middot; Windows&nbsp;98&nbsp;SE period networking</td></tr>
+    <tr><td><strong>Maybe later</strong></td><td>Windows&nbsp;ME &middot; classic Mac&nbsp;OS&nbsp;8&nbsp;/&nbsp;7.6</td></tr>
+  </tbody></table>
+  <p class="microcopy">Modern Linux needs no sealed base &mdash; it runs directly on the host &mdash; so the golden bases concentrate on the legacy Windows and Macintosh systems that genuinely need period emulation. The constant principle is period-appropriate hardware; coverage advances as the project does.</p>
+  <div class="note"><span class="lbl">Licensing</span> Master images contain proprietary operating systems and often
+  copyrighted artworks. The workbench records where an image came from but grants no rights to it; images are shared only
+  between cooperating institutions under appropriate agreements.</div>
+</Chapter>

@@ -1,0 +1,110 @@
+---
+// Chapter 2 — ported from build_exhibition.py (slug "self-healing") incl. the
+// HEAL_SVG loop diagram; glosses added: virtual machine, snapshot, host
+// controller, guest agent.
+import Chapter from '../components/Chapter.astro';
+---
+
+<Chapter slug="self-healing">
+  <p class="lead-cap">
+    A virtual machine &mdash; a complete software re-creation of an old computer, running inside a modern
+    one &mdash; lets a vanished environment live on: a period operating system, its browser, its plugins,
+    the artwork. And because the whole computer is now software, it can be frozen as a complete, verified
+    state. A <strong>snapshot</strong> &mdash; a frozen copy of the machine&rsquo;s entire memory and disk at
+    one instant &mdash; preserves not a pile of installation files but the working configuration itself: the
+    moment the work runs correctly.
+  </p>
+  <figure class="fig layerfig">
+    <svg
+      viewBox="0 0 760 290"
+      role="img"
+      aria-label="The self-healing loop: the guest sends a heartbeat to the host controller, and on any failure the host reverts the VM to a tested ready snapshot within seconds"
+    >
+      <defs>
+        <marker id="ahh" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+          <path class="ld-arrowhead" d="M0,0 L7,3 L0,6 Z"></path>
+        </marker>
+      </defs>
+      <rect class="ld-immutable" x="40" y="66" width="190" height="80" rx="8"></rect>
+      <text class="ld-immutable-t" x="135" y="100" text-anchor="middle">Artwork in the guest VM</text>
+      <text class="ld-immutable-t" x="135" y="120" text-anchor="middle" font-weight="400" font-size="12">heartbeat every ~1&#8201;s</text>
+      <rect class="ld-ctrl" x="300" y="66" width="180" height="80" rx="8"></rect>
+      <text class="ld-ctrl-t" x="390" y="100" text-anchor="middle">Host controller</text>
+      <text class="ld-label" x="390" y="120" text-anchor="middle">watches health</text>
+      <rect class="ld-group1" x="540" y="66" width="180" height="80" rx="8"></rect>
+      <text class="ld-ctrl-t" x="630" y="100" text-anchor="middle">Ready snapshot</text>
+      <text class="ld-label" x="630" y="120" text-anchor="middle">tested, known-good</text>
+      <path class="ld-arrow" d="M230,96 L300,96" marker-end="url(#ahh)"></path>
+      <text class="ld-label" x="265" y="88" text-anchor="middle">heartbeat &middot; alive</text>
+      <path class="ld-arrow" d="M480,96 L540,96" marker-end="url(#ahh)"></path>
+      <text class="ld-label" x="510" y="88" text-anchor="middle">on failure</text>
+      <path class="ld-arrow" d="M630,146 C630,222 135,222 135,146" marker-end="url(#ahh)"></path>
+      <text class="ld-label" x="382" y="210" text-anchor="middle">revert to the ready snapshot in 2&ndash;5&#8201;s</text>
+      <text class="ld-label" x="380" y="258" text-anchor="middle">Triggers: heartbeat timeout &middot; VM shutdown detected &middot; guest-agent ping fails &middot; application error signal</text>
+    </svg>
+    <figcaption>
+      <span class="num">Figure 1.</span> The self-healing loop. The guest proves it is alive with a periodic
+      heartbeat; the moment that stops &mdash; or the VM is shut down, or the guest agent stops answering
+      &mdash; the host reverts to the tested &ldquo;ready&rdquo; snapshot within seconds. No diagnosis, no
+      repair: just a return to a known-good state.
+    </figcaption>
+  </figure>
+  <div class="legend">
+    <span class="li"><span class="sw l1"></span> The conservation object (guest)</span>
+    <span class="li"><span class="sw l2"></span> Host controller</span>
+    <span class="li"><span class="sw" style="background:var(--accent-soft)"></span> Tested snapshot</span>
+  </div>
+  <h2>The mechanism</h2>
+  <p>
+    Once a work is brought up and verified, evmctl captures that whole-machine state as a
+    <strong>&ldquo;ready&rdquo; snapshot</strong>. From then on, small scripts inside the
+    <em>guest</em> &mdash; the artwork&rsquo;s virtual machine &mdash; send a periodic
+    <em>heartbeat</em>, an &ldquo;I am alive&rdquo; signal, to the <em>host controller</em>, the program on
+    the real computer that supervises the virtual machine. When the heartbeat stops, the host does not try
+    to diagnose or repair anything; it simply <strong>reverts to the ready snapshot</strong>, and within two
+    to five seconds the work is running again from its known-good state. Configuration never drifts, because
+    every recovery returns to the same captured moment.
+  </p>
+  <h2>What can trigger a recovery</h2>
+  <ul>
+    <li>
+      <strong>Heartbeat timeout</strong> &mdash; no signal from the guest for a configurable window (default
+      ~10&ndash;15&#8201;s).
+    </li>
+    <li>
+      <strong>VM-shutdown detection</strong> &mdash; if someone shuts the virtual machine down (even with
+      the virtualization software&rsquo;s own <code>virsh destroy</code> command), the host notices within a fraction of
+      a second and restarts it into the ready state.
+    </li>
+    <li>
+      <strong>Guest-agent ping</strong> &mdash; a liveness check built into the virtualization software
+      itself (the QEMU guest agent), independent of the network (optional).
+    </li>
+    <li>
+      <strong>Application error signals</strong> &mdash; a guest script can report a crashed process, an
+      idle timeout, or any artwork-specific failure immediately.
+    </li>
+  </ul>
+  <div class="note">
+    <span class="lbl">On startup, too</span> When the controller starts, it brings the VM up and reverts it
+    to the ready snapshot &mdash; so an installation always begins from a clean, verified state, not from
+    however it was left.
+  </div>
+  <figure class="fig">
+    <div class="frame">
+      <img
+        src="/figures/evmctl-import-console.png"
+        alt="Terminal output of evmctl-import bringing a baked artwork bundle onto an exhibition computer: the disk image is placed, the virtual machine is defined, and the 'ready' snapshot — the known-good moment every automatic reset returns to — is created, ending in 'imported: true'."
+        width="1152"
+        height="669"
+        loading="lazy"
+      />
+    </div>
+    <figcaption>
+      One command turns a baked bundle into a running-ready machine: the import places the disk,
+      registers the virtual machine, and creates the <em>ready</em> snapshot that every automatic
+      reset returns to.
+    </figcaption>
+  </figure>
+  <p>This is the system that proves a work can <em>run</em>. The exhibition it was built for is the next chapter.</p>
+</Chapter>

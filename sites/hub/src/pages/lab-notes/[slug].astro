@@ -1,0 +1,30 @@
+---
+// Single Lab Note.
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('lab-notes');
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base title={`${note.data.title} — Lab Notes — vmctl`} description={note.data.summary}>
+  <main class="content hub">
+    <article class="article">
+      <p class="backlink"><a href="/lab-notes/">&larr; Lab Notes</a></p>
+      <p class="eyebrow">
+        Lab Notes &middot; <time datetime={fmt(note.data.date)}>{fmt(note.data.date)}</time>
+        {note.data.tags && note.data.tags.length > 0 && (
+          <span> &middot; {note.data.tags.join(' · ')}</span>
+        )}
+      </p>
+      <h1 class="title">{note.data.title}</h1>
+      <Content />
+    </article>
+  </main>
+</Base>

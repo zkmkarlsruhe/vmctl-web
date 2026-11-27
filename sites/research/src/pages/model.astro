@@ -1,0 +1,53 @@
+---
+import Chapter from '../layouts/Chapter.astro';
+---
+
+<Chapter slug="model">
+  <p class="lead-cap">A virtual machine &mdash; a complete computer running as software on a host &mdash; lets a vanished
+  environment live on, and lets it be copied, frozen, inspected, and shared. A snapshot that captures both memory and
+  disk preserves not a pile of installation files but the <em>verified working state</em> of the browser, the plugin,
+  the artwork, and the operating system together.</p>
+  <p>The conservation model organises that into <strong>three layers</strong>.</p>
+  <figure class="fig layerfig"><svg viewBox="0 0 860 430" role="img" aria-label="The three-layer conservation architecture">
+  <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path class="ld-arrowhead" d="M0,0 L7,3 L0,6 Z"></path></marker></defs>
+  <rect class="ld-host" x="10" y="10" width="840" height="330" rx="10"></rect><text class="ld-grouptitle" x="780" y="32" text-anchor="end">Host</text>
+  <rect class="ld-group2" x="28" y="46" width="360" height="276" rx="8"></rect><text class="ld-grouptitle" x="44" y="70">Control &amp; adaptation &mdash; Layer 2 (changeable)</text>
+  <rect class="ld-ctrl" x="60" y="84" width="200" height="44" rx="7"></rect><text class="ld-ctrl-t" x="160" y="111" text-anchor="middle">State monitor</text>
+  <rect class="ld-ctrl" x="60" y="146" width="200" height="44" rx="7"></rect><text class="ld-ctrl-t" x="160" y="173" text-anchor="middle">Decision logic</text>
+  <rect class="ld-ctrl" x="60" y="208" width="200" height="44" rx="7"></rect><text class="ld-ctrl-t" x="160" y="235" text-anchor="middle">Snapshot control</text>
+  <rect class="ld-ctrl" x="60" y="270" width="200" height="44" rx="7"></rect><text class="ld-ctrl-t" x="160" y="297" text-anchor="middle">API mediation</text>
+  <path class="ld-arrow" d="M160,128 L160,146" marker-end="url(#ah)"></path><text class="ld-label" x="168" y="141">activates</text>
+  <path class="ld-arrow" d="M160,190 L160,208" marker-end="url(#ah)"></path><text class="ld-label" x="168" y="203">activates</text>
+  <rect class="ld-group1" x="408" y="46" width="424" height="276" rx="8"></rect><text class="ld-grouptitle" x="424" y="70">VM environment &mdash; Layer 1 (immutable object)</text>
+  <rect class="ld-immutable" x="440" y="84" width="360" height="44" rx="7"></rect><text class="ld-immutable-t" x="620" y="111" text-anchor="middle">Artwork (code + assets)</text>
+  <rect class="ld-immutable" x="440" y="146" width="360" height="44" rx="7"></rect><text class="ld-immutable-t" x="620" y="173" text-anchor="middle">Legacy OS</text>
+  <rect class="ld-immutable" x="440" y="208" width="360" height="44" rx="7"></rect><text class="ld-immutable-t" x="620" y="235" text-anchor="middle">Legacy runtimes &amp; plugins</text>
+  <rect class="ld-immutable" x="440" y="270" width="360" height="44" rx="7"></rect><text class="ld-immutable-t" x="620" y="297" text-anchor="middle">Defined execution state (snapshot)</text>
+  <path class="ld-arrow" d="M440,100 L260,100" marker-end="url(#ah)"></path><text class="ld-label" x="350" y="93" text-anchor="middle">heartbeat &middot; alive / idle</text>
+  <path class="ld-arrow" d="M260,230 L440,230" marker-end="url(#ah)"></path><text class="ld-label" x="350" y="223" text-anchor="middle">revert</text>
+  <path class="ld-arrow" d="M440,292 L260,292" marker-end="url(#ah)"></path><text class="ld-label" x="350" y="285" text-anchor="middle">request / mediated response</text>
+  <rect class="ld-l3" x="28" y="360" width="804" height="56" rx="8"></rect><text class="ld-ctrl-t" x="430" y="393" text-anchor="middle">External services &mdash; Layer 3 (live internet, via the host)</text>
+  <path class="ld-arrow" d="M160,314 L160,360" marker-end="url(#ah)"></path><path class="ld-arrow" d="M120,360 L120,314" marker-end="url(#ah)"></path>
+  <text class="ld-label" x="200" y="340">modified request / contemporary reply</text>
+  </svg><figcaption><span class="num">Figure 2.</span> The three-layer architecture. State is detected <em>inside</em> the VM; every
+  decision and intervention happens <em>outside</em> it. Adapted from the IEEE&nbsp;Computer paper.</figcaption></figure>
+  <div class="legend"><span class="li"><span class="sw l1"></span> Layer&nbsp;1 &mdash; immutable conservation object</span>
+  <span class="li"><span class="sw l2"></span> Layer&nbsp;2 &mdash; host controller (changeable)</span>
+  <span class="li"><span class="sw l3"></span> Layer&nbsp;3 &mdash; external services</span></div>
+  <h3>Layer&nbsp;1 &mdash; the immutable conservation object</h3>
+  <p>The historical operating system, browser, plugins, and artwork, captured as a tested snapshot. This is the thing
+  being preserved, and it is <strong>never modified</strong> after setup. All change happens around it.</p>
+  <h3>Layer&nbsp;2 &mdash; the host controller</h3>
+  <p>Everything changeable: a monitor that watches whether the work is alive, logic that decides what to do, snapshot
+  control that can restore the object, and <em>API mediation</em> that stands in for or brokers the services the work
+  expects. When the outside world changes, only this layer is touched.</p>
+  <h3>Layer&nbsp;3 &mdash; external services</h3>
+  <p>Where a work genuinely needs the live internet, it reaches it only through the host &mdash; where requests can be
+  rewritten, recorded, cached, replayed from an archive, or answered by a stand-in when the original server is long dead.</p>
+  <h2>Why the separation matters</h2>
+  <p>Preserving a work no longer means freezing the entire internet around it &mdash; only encapsulating its runtime and
+  providing adaptable interfaces to the outside. And because a tested snapshot plus its host services captures a working
+  <em>configuration</em>, it travels: one restored work from <em>Choose Your Filter!</em> was redeployed at Rhizome World
+  in New York simply by copying the system to another machine &mdash; no re-restoration, run by staff who had never touched
+  the original.</p>
+</Chapter>

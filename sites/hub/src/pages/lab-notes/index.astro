@@ -1,0 +1,38 @@
+---
+// Lab Notes index — newest first. "Lab Notes", never "blog"/"news".
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const notes = (await getCollection('lab-notes')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base
+  title="Lab Notes — vmctl"
+  description="Dated notes from the vmctl workbench: releases, revivals, milestones, and honest findings."
+>
+  <main class="content hub">
+    <article class="article">
+      <p class="eyebrow">Lab Notes</p>
+      <h1 class="title">Lab Notes</h1>
+      <p class="standfirst">
+        Dated notes from the bench &mdash; releases, revivals, milestones, and findings.
+      </p>
+      <ul class="notes-list">
+        {notes.map((n) => (
+          <li>
+            <a class="card-link" href={`/lab-notes/${n.id}/`}>
+              <time datetime={fmt(n.data.date)}>{fmt(n.data.date)}</time>
+              <span>
+                <span class="nt">{n.data.title}</span>
+                <span class="ns">{n.data.summary}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </article>
+  </main>
+</Base>

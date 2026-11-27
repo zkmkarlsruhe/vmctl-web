@@ -1,0 +1,73 @@
+---
+import Chapter from '../layouts/Chapter.astro';
+---
+
+<Chapter
+  num={3}
+  title="A worked autopsy"
+  description="One real run, kept anonymous. A Macromedia Director work arrived as a 2.4 MB Mac StuffIt archive with no documentation. The mechanical pass fixed the substrate and named exactly what it could not resolve; the AI analyst opened the work up and found the dead dependency nothing in the files announced. This is the whole argument in miniature."
+>
+  <h1 class="title">A worked autopsy &mdash; a Director piece, taken blind</h1>
+  <p class="standfirst">One real run, kept anonymous. A work built in Macromedia Director &mdash;
+  the multimedia authoring tool behind much of the CD-ROM era &mdash; arrived as a 2.4&nbsp;MB Mac
+  archive with no documentation. The mechanical pass fixed the substrate and named exactly what it
+  could not resolve; the AI analyst opened the work up and found the dead dependency nothing in the
+  files announced. This is the whole argument in miniature.</p>
+
+  <p class="lead-cap">Abstract claims are cheap; here is one actual run. A Macromedia Director piece
+  was handed to the tool as a single Mac <em>StuffIt</em> archive &mdash; a compression format
+  common on 1990s Macs &mdash; 2.4&nbsp;MB, taken as found, no accompanying notes. The tool was
+  given nothing but the archive. Everything below is what it reported back. The work is kept
+  anonymous; what matters is what the autopsy found, not whose piece it was.</p>
+
+  <h2>What the deterministic pass established</h2>
+  <p>Unpacking yielded three components: an entry-point application (the program that starts the
+  work), a Director cast file (<code>.dcr</code> &mdash; the work&rsquo;s media and scripts), and a
+  resource fork (<code>.rsrc</code> &mdash; the hidden second half a classic-Mac file keeps its
+  structured data in). Format identification recognised the classic-Mac <strong>AppleDouble</strong>
+  carrier &mdash; the format that preserves those two halves when a Mac file travels through
+  non-Mac systems &mdash; and typed the entry point as a <strong>classic Mac application</strong>:
+  deterministic, high confidence. From that alone the substrate was fixed:</p>
+
+  <div class="deflist">
+    <div class="row"><dt>Base machine</dt><dd>Mac&nbsp;OS&nbsp;9.</dd></div>
+    <div class="row"><dt>Runtimes</dt><dd>Classic Mac&nbsp;OS + Director&nbsp;/&nbsp;Shockwave.</dd></div>
+    <div class="row"><dt>Network</dt><dd>A Director <strong>net-Lingo</strong> capability &mdash;
+    Lingo is Director&rsquo;s scripting language, net-Lingo its network commands &mdash; with
+    <strong>eight</strong> places in the code that perform network operations, but the destination
+    reported honestly as <em>&ldquo;computed at run time &mdash; not statically
+    resolved.&rdquo;</em></dd></div>
+  </div>
+
+  <p>The static pass did not guess and did not stay silent. It named the gap and flagged the next
+  move: <em>decompile with ProjectorRays &mdash; an open-source Director decompiler &mdash; for the
+  full computed paths.</em></p>
+
+  <h2>What the analyst added</h2>
+  <p>The AI analyst took that lead, decompiled the compressed (<em>afterburned</em>, in
+  Director&rsquo;s terms) cast, and read the net-Lingo calls. The eight sites resolved to a small
+  set of real endpoints: the plugin-era <code>download.macromedia.com</code> and
+  <code>fpdownload.macromedia.com</code>, and &mdash; the one that matters &mdash; the work&rsquo;s
+  <strong>own back-end on a university server</strong>, reached through
+  <code>getNetText</code>&nbsp;/&nbsp;<code>gotoNetPage</code>. The verdict is the whole point:
+  <em>if that server is unreachable, the work breaks.</em> All three hosts are long dead.</p>
+
+  <h2>The fidelity risks it flagged</h2>
+  <p>The autopsy also named the identity-defining risks a curator must respect &mdash; the
+  difference between &ldquo;it launches&rdquo; and &ldquo;it is the work&rdquo;:</p>
+
+  <div class="deflist">
+    <div class="row"><dt>Pacing</dt><dd>It runs <em>too fast</em> on a modern CPU &mdash; the pacing
+    was authored into period hardware timing.</dd></div>
+    <div class="row"><dt>Stage</dt><dd>The fixed-pixel stage must <em>not</em> be rescaled.</dd></div>
+    <div class="row"><dt>Colour</dt><dd>The black-and-white dithering is tuned for a CRT
+    monitor.</dd></div>
+  </div>
+
+  <div class="note"><span class="lbl">The argument in miniature</span> Nothing in the work&rsquo;s
+  <em>files</em> announced that it phones home to a university server that stopped answering years
+  ago &mdash; the dependency lived inside compiled Lingo, as an address assembled at run time. Only
+  opening the work up surfaced it. And surfacing it is exactly what turns a dead bundle into a
+  conservable one: name the dead host, ask the Wayback Machine what it once served, and have it
+  ready to replay <em>before first run</em>, so the piece has a chance of running again.</div>
+</Chapter>

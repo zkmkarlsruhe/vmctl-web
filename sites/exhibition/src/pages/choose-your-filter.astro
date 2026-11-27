@@ -1,0 +1,73 @@
+---
+// Chapter 3 — the exhibition proof story, ported from build_exhibition.py
+// (slug "choose-your-filter"); gloss added for "plugin".
+import Chapter from '../components/Chapter.astro';
+---
+
+<Chapter slug="choose-your-filter">
+  <p class="lead-cap">
+    In 2025 the exhibition <em>Choose Your Filter! Browser Art since the Beginnings of the World Wide
+    Web</em> opened at ZKM&#160;|&#160;Center for Art and Media Karlsruhe, in cooperation with the Karlsruhe
+    Institute of Technology. It needed twenty-four browser-based artworks spanning 1996&ndash;2025 to run
+    daily for more than six months. Eight of them, from the late 1990s and early 2000s, depended on software
+    ecosystems that no longer exist.
+  </p>
+  <h2>The work that needed everything rebuilt</h2>
+  <p>
+    The hardest was <em>Eden.Garden</em> (2001) by Entropy8Zuper! &mdash; a browser-based 3D environment
+    that reads HTML pages as input for three-dimensional worlds. It required <strong>Pulse3D</strong> (a
+    discontinued browser plugin &mdash; an add-on the browser needs before it can display the work),
+    Internet&#160;Explorer, a server-side Perl script that no longer existed, and websites as they looked
+    around 2001. Reviving it meant finding the abandoned plugin, reverse-engineering the dead
+    server&rsquo;s behaviour, and mirroring every external dependency locally &mdash; until the work
+    believed it was talking to the historical internet while every request was served from controlled,
+    offline storage.
+  </p>
+  <figure class="fig">
+    <div class="frame">
+      <img
+        src="/figures/eden-in-xp.png"
+        alt="Eden.Garden (2001) running again inside Windows XP with Internet Explorer and the Pulse3D plugin — the restored work as exhibited."
+        loading="lazy"
+      />
+    </div>
+    <figcaption>
+      <span class="num">Figure 1.</span> <em>Eden.Garden</em> (2001) running again inside
+      Windows&#160;XP with Internet&#160;Explorer and the Pulse3D plugin &mdash; the restored work as
+      exhibited.
+    </figcaption>
+  </figure>
+  <h2>From one fix to a framework</h2>
+  <p>
+    Making the work run once was not enough; it had to survive months of daily public use. The solution
+    &mdash; a tested ready snapshot and an automatic revert on any failure &mdash; turned out to be general.
+    The same framework, without fundamental changes, then ran all eight historical works across twelve
+    computers, booting each straight into its artwork, full-screen, and silently resetting it on any error.
+  </p>
+  <!-- TODO: shot D1 — real gallery hardware photo (projector + concealed PC/VM); needs a
+       photo session at ZKM. The exhibition-hall figure stands in until then. -->
+  <figure class="fig">
+    <div class="frame">
+      <img
+        src="/figures/exhibition-hall.jpg"
+        alt="The exhibition Choose Your Filter! at ZKM, Karlsruhe (2025) — where evmctl was built and proven over six months of daily, unattended operation."
+        loading="lazy"
+      />
+    </div>
+    <figcaption>
+      <span class="num">Figure 2.</span> The exhibition <em>Choose Your Filter!</em> at ZKM, Karlsruhe
+      (2025) &mdash; where evmctl was built and proven over six months of daily, unattended operation.
+    </figcaption>
+  </figure>
+  <div class="note">
+    <span class="lbl">Real-world testing</span> Six months of continuous operation &middot; twelve VMs
+    running simultaneously &middot; automatic recovery from every observed failure mode &middot; no manual
+    intervention required during exhibition hours. One restored work even travelled: copied to another
+    machine and re-deployed at Rhizome in New York, run by staff who had never touched the original.
+  </div>
+  <p>
+    But a machine that starts and heals is only half the battle. Most of these works expected to
+    <em>talk to the network</em> &mdash; to servers that are now gone. Reviving that vanished network is the
+    next chapter.
+  </p>
+</Chapter>

@@ -1,0 +1,190 @@
+---
+// /story — the origin essay (web-origin-story.md beats, marc-paper-voice:
+// problem, honest failure, different approach). Named works are CYF-listed
+// and in ZKM's own press kit; internal corpus codenames never appear here.
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Where this came from — vmctl"
+  description="How an exhibition of browser art at ZKM forced the revival problem onto one tech team, and how the tools it produced escaped into an open conservation workbench."
+>
+  <main class="content hub">
+    <article class="article">
+      <p class="eyebrow">The story</p>
+      <h1 class="title">Where this came from</h1>
+      <p class="standfirst">
+        vmctl was not designed. It was forced into existence by an exhibition &mdash; and by
+        works of art that refused to run.
+      </p>
+
+      <section id="crucible">
+        <h2>An exhibition as crucible</h2>
+        <p class="lead-cap">
+          In 2025 ZKM&nbsp;|&nbsp;Center for Art and Media Karlsruhe opened <em>Choose Your
+          Filter! Browser Art Since the Beginnings of the World Wide Web</em>: some thirty works
+          spanning 1996 to 2025, running daily for six and a half months. The curators came from
+          research, not conservation, and they brought &mdash; by their own account &mdash; three
+          misjudgements. First: <em>it&rsquo;s a small undertaking.</em> It was thirty-five
+          software works, every one of them maintenance-hungry, every one supposed to be online.
+          Second: <em>ZKM&rsquo;s hardware stores are inexhaustible.</em> They are not; the show
+          ended up competing with the collection exhibition for monitors. Third, and most
+          consequential: <em>ZKM will sort it out.</em> It had never occurred to anyone to
+          exclude works that no longer ran. On the contrary &mdash; the wishlist was drawn up
+          precisely so the curators could finally experience the works they had never managed to
+          get running themselves.
+        </p>
+        <figure class="fig">
+          <div class="frame">
+            <img
+              src="/figures/timeline-wall.jpg"
+              alt="Exhibition view: a long gallery wall carrying the printed timeline '30 Jahre / 30 Years of Browser Art', with a monitor station mounted on it and a large projection in the darkened room beyond."
+              width="1200"
+              height="800"
+              loading="lazy"
+            />
+          </div>
+          <figcaption><em>Choose Your Filter!</em> at ZKM, 2025. Photo: Joe Miletzki.</figcaption>
+        </figure>
+        <p>
+          That third naivety is where we come in &mdash; the museum-technology side of the story.
+          The exhibition handed us works written for a specific historical configuration of
+          browser, plugin, operating system, and server landscape, and demanded that they
+          function in a present where that configuration no longer exists. And function
+          <em>unattended</em>: survive crashes, reset their own state, compensate for servers
+          that are gone &mdash; six months, opening hours, no hand on the machine.
+        </p>
+      </section>
+
+      <section id="eden-garden">
+        <h2>Eden.Garden, a detective story</h2>
+        <p>
+          The hardest case was <em>Eden.Garden 1.1</em> (2001) by Entropy8Zuper! &mdash; Auriea
+          Harvey and Micha&euml;l Samyn. The work had been dead since 2002. What remained: a
+          documentation website, mentions in a YouTube video, screenshots, a few seconds of
+          moving image. Why it died: the Pulse 3D browser plugin was discontinued and its vendor
+          gone; the server-side script the work talked to had vanished; the original files were
+          scattered across private collections.
+        </p>
+        <p>
+          A colleague found a hint in a forum. After several dead ends, the abandoned plugin
+          surfaced via LostMediaWiki and the Internet Archive. We built a Windows&nbsp;XP virtual
+          machine that was, as exactly as we could make it, the computer the work expected. Adam
+          and Eve appeared on screen &mdash; and hung.
+        </p>
+        <p>
+          The breakthrough came from the work&rsquo;s age. 2001 is pre-HTTPS; everything the work
+          said to the network, it said in the open, unencrypted. So we put a listening tool
+          (mitmproxy) between the virtual machine and the internet and read along: the work was
+          calling a small server program, a Perl script named
+          <code>gettext.pl</code>, on a server that answered 404. And then the punchline that
+          justified the whole approach &mdash; the original server, in its error state, returned
+          its own Perl source as the error page. <strong>The bug was the
+          documentation.</strong> We rebuilt the server locally from its own accidental
+          self-disclosure, and the work ran &mdash; for the first time in more than twenty years.
+        </p>
+        <figure class="fig">
+          <div class="frame">
+            <img
+              src="/figures/eden-garden-installation.jpg"
+              alt="Eden.Garden in the exhibition: the restored work projected large in a dark room — its 3D paradise scene inside a period Internet Explorer window — with a podium carrying a single red trackball button in front."
+              width="1200"
+              height="800"
+              loading="lazy"
+            />
+          </div>
+          <figcaption><em>Eden.Garden 1.1</em> (Entropy8Zuper!, 2001), running again at ZKM. Photo: Joe Miletzki.</figcaption>
+        </figure>
+        <p>
+          There was a video call where the artists saw their work again. And there is an
+          institutional coda: a joint acquisition with SFMOMA in which the restoration itself
+          &mdash; the machine, the rebuilt server, the conditions of the work&rsquo;s running
+          &mdash; is collected together with the work. The work and the conditions of its
+          revival, acquired as one thing.
+        </p>
+      </section>
+
+      <section id="one-to-eight">
+        <h2>Built for one work. It ran for eight.</h2>
+        <p>
+          ZKM&rsquo;s standard instrument for keeping works alive on public gallery computers
+          had been small Windows automation scripts (AutoIt) that restart a work when it
+          crashes &mdash; usually enough, not always enough; when the whole computer goes down,
+          the recovery script goes down with it. The Eden.Garden machine forced a
+          different idea: don&rsquo;t repair, <em>reset</em>. Snapshot the whole running system
+          &mdash; memory and disk &mdash; and on any failure revert to it: the entire machine
+          back in three to five seconds, no boot. Around that grew a heartbeat from inside the
+          guest, a process watchdog, and an idle timer calibrated by standing in the room and
+          watching visitors.
+        </p>
+        <p>
+          We built that controller for one work. By the end of the run, the same XP machine
+          lineage &mdash; internally still named after Eden.Garden &mdash; carried eight: Peter
+          Luining&rsquo;s <em>ZNC browser</em>, JODI&rsquo;s <em>Wrong Browser</em> series,
+          <em>Reconnoitre</em>, <em>earshot</em>, three of Mark Daggett&rsquo;s <em>Browser
+          Gestures</em>. A new work meant, in practice: a different executable and a small
+          script. The host logic never changed. That was the first hint that we were no longer
+          maintaining an exhibition &mdash; we were accidentally building an instrument.
+        </p>
+        <p>
+          Not everything was revival. The modern works &mdash; browser-extension pieces &mdash;
+          needed the opposite: not a frozen snapshot but ongoing care. Cookie banners, abandoned
+          sessions, tab pileups; a tending task, not a resurrection task. And the field is
+          collaborative by necessity: the Mac&nbsp;OS&nbsp;9 base for Thomson &amp;
+          Craighead&rsquo;s <em>e-poltergeist</em> came from Rhizome, ZKM added the audio path,
+          restorer Matthieu Vlaminck did the in-work automation. We would not have managed it
+          alone in eight months &mdash; and a Mac&nbsp;OS&nbsp;9 virtual machine ended up
+          triggering a strategic collection partnership.
+        </p>
+      </section>
+
+      <section id="limit">
+        <h2>The honest limit</h2>
+        <p>
+          One work refused every one of these strategies. Shane Cooper&rsquo;s <em>Remote
+          Control</em> (1999) runs on original SGI hardware doing realtime speech analysis; no
+          virtualisation carries it. No self-healing, no snapshots. We kept that work alive
+          through six months of exhibition by human attention &mdash; daily checks, not software.
+          It stays in the story because it is the clamp on every claim we make: every type of
+          work needs its own conservation strategy, and some of them are not this one.
+        </p>
+      </section>
+
+      <section id="escape">
+        <h2>The tools escape the exhibition</h2>
+        <p>
+          The exhibition closed in August 2025. The tools did not stop. In December 2025 the
+          exhibition controller went open source (MIT, on ZKM&rsquo;s GitHub); the supporting
+          cast followed through the spring &mdash; DNS interception for vanished servers, a proxy
+          answering from the archived web, a survey of how much of the net-art era is still
+          reachable at all. Then, in June 2026, the pivot from running exhibitions to research:
+          first the <strong>Research VM Controller</strong>, the workbench &mdash; because
+          keeping one known-good state alive and opening a work up to study it are opposite jobs
+          &mdash; and days later <strong>artwork-autopsy</strong>, automated understanding,
+          because the dependency that kills a work is usually the one that is not visible in its
+          files. In July 2026 we published the whitepaper as a draft, early and deliberately
+          unfinished.
+        </p>
+        <figure class="fig">
+          <div class="frame">
+            <img
+              src="/figures/research-pinboard.jpg"
+              alt="A wall-sized cardboard pinboard from the exhibition, covered in printouts, screenshots, and photographs joined by red and orange threads — the research behind the revivals, presented as a detective's evidence wall."
+              width="1200"
+              height="800"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>The research wall from the exhibition &mdash; revival is detective work. Photo: Joe Miletzki.</figcaption>
+        </figure>
+        <p>
+          That is the honest shape of this project: one exhibition&rsquo;s emergency, generalised.
+          We built these tools because we needed them, we proved them on real works in a real
+          gallery, and we publish them because the next museum facing a dead artwork should not
+          have to start from a forum post and a hunch. If you hold such a work &mdash;
+          <a href="/contribute/">this is where you come in</a>.
+        </p>
+      </section>
+    </article>
+  </main>
+</Base>

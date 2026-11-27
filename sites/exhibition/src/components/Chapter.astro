@@ -1,0 +1,72 @@
+---
+// Chapter shell: reading-path sidebar + article header + prev/next pager.
+// Markup and classes are the ones base.css already styles (ported 1:1 from
+// build_exhibition.py sidebar()/pager()/render_chapter()).
+import Base from '../layouts/Base.astro';
+import { CHAPTERS, plain } from '../chapters.mjs';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const i = CHAPTERS.findIndex((c) => c.slug === slug);
+const c = CHAPTERS[i];
+const prev = i > 0 ? CHAPTERS[i - 1] : null;
+const next = i < CHAPTERS.length - 1 ? CHAPTERS[i + 1] : null;
+---
+
+<Base title={`${plain(c.nav)} — Exhibition VM Controller`} description={plain(c.stand)}>
+  <div class="layout">
+    <aside class="toc">
+      <div class="toc-title">Reading path</div>
+      <ol>
+        {
+          CHAPTERS.map((ch) => (
+            <li class={ch.slug === slug ? 'current' : undefined}>
+              <a href={`/${ch.slug}/`} set:html={ch.nav} />
+            </li>
+          ))
+        }
+      </ol>
+      <div class="toc-foot">
+        <a href="/">&uarr; Overview</a> &middot; <a href="https://vmctl.org">vmctl family &nearr;</a>
+      </div>
+    </aside>
+    <main class="content">
+      <article class="article">
+        <p class="eyebrow">Chapter {i + 1} <span class="step">&middot; {i + 1} of {CHAPTERS.length}</span></p>
+        <h1 class="title" set:html={c.title} />
+        <p class="standfirst" set:html={c.stand} />
+        <slot />
+        <nav class="pager">
+          {
+            prev ? (
+              <a class="prev" href={`/${prev.slug}/`}>
+                <div class="dir">&larr; Previous</div>
+                <div class="ttl" set:html={prev.nav} />
+              </a>
+            ) : (
+              <a class="prev" href="/">
+                <div class="dir">&larr; Previous</div>
+                <div class="ttl">Welcome</div>
+              </a>
+            )
+          }
+          {
+            next ? (
+              <a class="next" href={`/${next.slug}/`}>
+                <div class="dir">Next &rarr;</div>
+                <div class="ttl" set:html={next.nav} />
+              </a>
+            ) : (
+              <a class="next" href="https://research.vmctl.org">
+                <div class="dir">Next &rarr;</div>
+                <div class="ttl">The research workbench &nearr;</div>
+              </a>
+            )
+          }
+        </nav>
+      </article>
+    </main>
+  </div>
+</Base>

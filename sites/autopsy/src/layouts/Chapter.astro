@@ -1,0 +1,62 @@
+---
+// Chapter frame: reading-path sidebar + eyebrow + prev/next pager.
+// The page slot carries its own <h1 class="title"> and standfirst.
+import Base from './Base.astro';
+
+const CHAPTERS = [
+  { slug: 'artifacts', title: 'What you get back' },
+  { slug: 'the-loop', title: 'How it reads a work' },
+  { slug: 'worked-example', title: 'A worked autopsy' },
+  { slug: 'boundary', title: 'It reads, it doesn’t run' },
+  { slug: 'under-the-hood', title: 'Under the hood' },
+  { slug: 'status', title: 'Where it stands' },
+];
+
+interface Props {
+  num: number; // 1-based chapter number
+  title: string;
+  description: string;
+}
+const { num, title, description } = Astro.props;
+
+const prev = num > 1
+  ? { href: `/${CHAPTERS[num - 2].slug}/`, title: CHAPTERS[num - 2].title }
+  : { href: '/', title: 'Overview' };
+const next = num < CHAPTERS.length
+  ? { href: `/${CHAPTERS[num].slug}/`, title: CHAPTERS[num].title }
+  : { href: 'https://research.vmctl.org', title: 'The research workbench ↗' };
+---
+
+<Base title={`${title} — artwork-autopsy`} description={description}>
+  <div class="layout">
+    <aside class="toc">
+      <div class="toc-title">Reading path</div>
+      <ol>
+        {CHAPTERS.map((c, i) => (
+          <li class={i + 1 === num ? 'current' : undefined}>
+            <a href={`/${c.slug}/`}>{c.title}</a>
+          </li>
+        ))}
+      </ol>
+      <div class="toc-foot">
+        <a href="/">&uarr; Overview</a> &middot; <a href="https://vmctl.org">vmctl family &nearr;</a>
+      </div>
+    </aside>
+    <main class="content">
+      <article class="article">
+        <p class="eyebrow">Chapter {num} <span class="step">&middot; {num} of 6</span></p>
+        <slot />
+        <nav class="pager">
+          <a class="prev" href={prev.href}>
+            <div class="dir">&larr; Previous</div>
+            <div class="ttl">{prev.title}</div>
+          </a>
+          <a class="next" href={next.href}>
+            <div class="dir">Next &rarr;</div>
+            <div class="ttl">{next.title}</div>
+          </a>
+        </nav>
+      </article>
+    </main>
+  </div>
+</Base>

@@ -1,0 +1,20 @@
+---
+// ZKM house font (ZKMSerendipity). The woff files are licensed and are not part of
+// the public repository: only files present at build time get an @font-face, so a
+// build without them emits no font URLs and the stacks in base.css fall back to
+// system fonts.
+const files = import.meta.glob('../fonts/ZKMSerendipity-*.woff', {
+  eager: true, query: '?url', import: 'default',
+});
+const faces = [
+  ['Regular', '400', 'normal'],
+  ['RegularItalic', '400', 'italic'],
+  ['Medium', '500 700', 'normal'],
+  ['MediumItalic', '500 700', 'italic'],
+];
+const css = faces
+  .filter(([name]) => files[`../fonts/ZKMSerendipity-${name}.woff`])
+  .map(([name, weight, style]) => `@font-face{font-family:'ZKMSerendipity';src:url('${files[`../fonts/ZKMSerendipity-${name}.woff`]}') format('woff');font-weight:${weight};font-style:${style};font-display:swap}`)
+  .join('');
+---
+{css && <Fragment set:html={`<style>${css}</style>`} />}

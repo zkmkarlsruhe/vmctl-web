@@ -1,0 +1,18 @@
+---
+// Numbered figure with the theme's frame; caption comes in as the slot
+// (may contain markup), alt is the plain-text equivalent.
+interface Props {
+  n: number;
+  src: string;
+  alt: string;
+  shot?: boolean; // dark mat for screenshots
+}
+const { n, src, alt, shot = false } = Astro.props;
+---
+
+<figure class="fig">
+  <div class={shot ? 'frame shot' : 'frame'}>
+    <img src={`/figures/${src}`} alt={alt} loading="lazy" />
+  </div>
+  <figcaption><span class="num">Figure {n}.</span> <slot /></figcaption>
+</figure>

@@ -1,0 +1,11 @@
+{
+  "name": "vmctl-web",
+  "private": true,
+  "workspaces": [
+    "shared/theme",
+    "sites/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present"
+  }
+}

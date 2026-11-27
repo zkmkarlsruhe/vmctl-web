@@ -1,0 +1,83 @@
+---
+// Chapter 6 — ported from build_exhibition.py (slug "get-it"); gloss added:
+// DOI. BibTeX block is is:raw (literal braces/backslashes).
+import Chapter from '../components/Chapter.astro';
+---
+
+<Chapter slug="get-it">
+  <p class="lead-cap">
+    The exhibition-vm-controller is <strong>ZKM Open Source</strong>, free to use and adapt under the MIT
+    licence. It is meant to be picked up by other museums and collections facing the same obsolescence
+    problem.
+  </p>
+  <h2>The code</h2>
+  <ul>
+    <li>
+      <strong>exhibition-vm-controller</strong> (MIT) &mdash; self-healing VMs with snapshot revert and
+      in-guest monitoring.
+      <a href="https://github.com/zkmkarlsruhe/exhibition-vm-controller">github.com/zkmkarlsruhe/exhibition-vm-controller</a>
+      &middot;
+      <a href="https://doi.org/10.5281/zenodo.18652760">DOI&#160;10.5281/zenodo.18652760</a>
+      (a DOI is a permanent, citable identifier for the software).
+    </li>
+    <li>
+      <strong>Wayback Cache Proxy</strong> (MIT) &mdash; local caching, HTTPS interception, and web-archive
+      replay for legacy browsers.
+      <a href="https://github.com/zkmkarlsruhe/wayback-cache-proxy">github.com/zkmkarlsruhe/wayback-cache-proxy</a>
+    </li>
+  </ul>
+  <p>
+    The whole approach &mdash; the fleet, the lifecycle, and six months of operation &mdash; is written up
+    in the <a href="https://research.vmctl.org/whitepaper.pdf">project whitepaper (PDF)</a>; full docs live
+    at <a href="https://docs.vmctl.org">docs.vmctl.org</a>. Questions, or want to use it in your
+    institution? Write to <a href="mailto:hello@vmctl.org">hello@vmctl.org</a>.
+  </p>
+  <h2>Papers</h2>
+  <p>Two peer-reviewed papers document the approach and six months of operation. The <em>IEEE&#160;Computer</em>
+  article is published; the iPRES paper was presented at iPRES&#160;2026 in September&#160;2026 (accepted; final
+  author version, not yet formally published).</p>
+  <ul>
+    <li>
+      <em>When the Internet Breaks Art: A Self-Healing Virtualization Framework.</em> Marc&#160;Schütze,
+      <em>IEEE&#160;Computer</em> 59(9), pp.&#160;18&ndash;26, September&#160;2026 (cover feature).
+      <a href="https://doi.org/10.1109/MC.2026.3691454">DOI&#160;10.1109/MC.2026.3691454</a>.
+    </li>
+    <li>
+      <em>Keeping Net Art Alive: Self-Healing VMs and a Caching Wayback Proxy from Six Months of Exhibition
+      Operation.</em> Marc&#160;Schütze, <em>iPRES&#160;2026</em>, presented September&#160;2026.
+    </li>
+  </ul>
+  <h2>How to cite</h2>
+  <pre is:raw><code>@software&#123;schuetze2025exhibition,
+  author       = &#123;Sch&#123;\"u&#125;tze, Marc&#125;,
+  title        = &#123;&#123;Exhibition VM Controller: Snapshot-Based
+                  Conservation of Digital Artworks&#125;&#125;,
+  year         = &#123;2025&#125;,
+  organization = &#123;ZKM | Center for Art and Media Karlsruhe&#125;,
+  url          = &#123;https://github.com/zkmkarlsruhe/exhibition-vm-controller&#125;,
+  note         = &#123;DOI 10.5281/zenodo.18652760&#125;
+&#125;</code></pre>
+  <h2>To understand a work first</h2>
+  <p>
+    evmctl shows a verified work; it is the wrong tool for figuring one out. For that &mdash; opening a work
+    up, watching it, and authoring a conservation plugin &mdash; see the
+    <a href="https://research.vmctl.org">Research VM Controller</a>, and the
+    <a href="https://autopsy.vmctl.org">analysis module</a> that examines an unknown work before a session
+    begins. A work flows along one lifecycle &mdash;
+    <strong>analysis &rarr; workbench &rarr; exhibition</strong> &mdash; and evmctl is the last stage. Both
+    controllers build on the shared core, <code>vmctl-core</code>. A verified result leaves the workbench
+    as a promoted bundle, is copied to the gallery machine by hand, and is installed there with
+    <code>evmctl-import</code>. All three are members of the <a href="https://vmctl.org">vmctl</a> family.
+  </p>
+  <div class="note">
+    <span class="lbl">Credits &amp; funding</span> evmctl was created within the exhibition <em>Choose Your
+    Filter!</em> at ZKM&#160;|&#160;Center for Art and Media Karlsruhe, in cooperation with KIT. Developed
+    by Marc&#160;Schütze with Daniel&#160;Heiss, Matthieu&#160;Vlaminck, Leonie&#160;Rök, and
+    Hugo&#160;Dünger; technical project management by Matthias&#160;Gommel; curated by
+    Laura&#160;C.&#160;Schmidt, Inge&#160;Hinterwaldner, and Daniela&#160;Hönigsberg. With thanks to
+    Rhizome. The underlying research was funded by the German Research Foundation (DFG) and the European
+    Research Council (ERC, Horizon&#160;2020, COSE grant No.&#160;101045376) at KIT.
+  </div>
+  <!-- TODO: shot D3 — tele-present-water rig photo (Max/MSP VM + serial bridge + physical
+       installation), publicly usable only with rights cleared. -->
+</Chapter>

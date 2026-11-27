@@ -1,0 +1,25 @@
+---
+// ZKM-structured footer (mirrors zkm.de): legal-links row, ZKM wordmark +
+// 3-column contact block, then a project-attribution line via the copy slot. Shared so
+// every site (hub, autopsy, research, exhibition) gets the same footer.
+---
+
+<footer class="sitefoot">
+  <div class="inner">
+    <div class="foot-legal">
+      <nav class="foot-links"><slot name="links" /></nav>
+      <nav class="foot-links"><slot name="legal" /></nav>
+    </div>
+    <div class="foot-contact">
+      <a class="foot-zkm" href="https://zkm.de" title="ZKM | Zentrum für Kunst und Medien Karlsruhe">
+        <img src="/zkm-logo.svg" alt="ZKM | Zentrum für Kunst und Medien Karlsruhe" width="98" height="82" />
+      </a>
+      <address class="foot-addr">
+        <span>ZKM&#160;|&#160;Zentrum für<br />Kunst und Medien Karlsruhe</span>
+        <span>Lorenzstraße&nbsp;19<br />76135 Karlsruhe</span>
+        <span>+49&#160;(0)&#160;721&#160;&ndash;&#160;8100&#160;&ndash;&#160;1200<br /><a href="mailto:info@zkm.de">info@zkm.de</a></span>
+      </address>
+    </div>
+    <p class="foot-copy"><slot name="copy" /></p>
+  </div>
+</footer>

@@ -1,0 +1,40 @@
+---
+import Chapter from '../layouts/Chapter.astro';
+import Fig from '../components/Fig.astro';
+---
+
+<Chapter slug="problem">
+  <p class="lead-cap">A large and growing part of contemporary art exists only as software: net-art, CD-ROM works,
+  Flash and Shockwave pieces, early Java&ndash;QuickTime integrations, browser-based installations. Each was
+  authored against a specific operating system, a specific <em>plugin</em> &mdash; a small add-on program a browser
+  of the time needed to display certain content &mdash; and a specific set of network services.
+  Those substrates are now obsolete or gone.</p>
+  <p>The artwork&rsquo;s <em>files</em> may survive in an archive. But the <strong>conditions under which they become
+  art</strong> &mdash; the right operating system, the right plugin version, the right server answering on the other
+  end of a connection &mdash; do not. A folder of files is not a running work.</p>
+  <Fig
+    n={1}
+    src="jodi.jpg"
+    alt="A browser-based work from JODI's Wrong Browser series projected at the exhibition Choose Your Filter! — abstract output produced by code that only runs in a period browser."
+  >
+    A browser-based work from JODI&rsquo;s <em>Wrong Browser</em> series projected at the exhibition
+    <em>Choose Your Filter!</em> &mdash; abstract output produced by code that only runs in a period browser.
+  </Fig>
+  <h2>Why this matters</h2>
+  <p>Museums and collections increasingly hold works like these, and they are expected to <em>show</em> them &mdash;
+  not once for a demo, but reliably, for the months an exhibition runs, and again years later. A conservator must
+  eventually decide how to keep each work alive: migrate it, emulate it, re-create it, or document it. But you
+  cannot responsibly decide what you do not understand, and you cannot understand a piece of software you cannot
+  run and observe.</p>
+  <h2>Two different problems</h2>
+  <p>Keeping such art alive turns out to be <strong>two</strong> distinct tasks, and conflating them is a common mistake:</p>
+  <ul>
+    <li><strong>Exhibiting</strong> a work means keeping one known-good state running unattended for months, recovering
+    automatically from every crash.</li>
+    <li><strong>Researching</strong> a work means the opposite: opening it up, exposing its state, trying things,
+    breaking them, and rolling back &mdash; without anything resetting your work behind your back.</li>
+  </ul>
+  <p>This site introduces two tools, one for each task, that grew out of the same exhibition: the
+  <strong>Exhibition VM Controller</strong> and the <strong>Research VM Controller</strong>. We start with the work,
+  and the exhibition, that made both necessary.</p>
+</Chapter>

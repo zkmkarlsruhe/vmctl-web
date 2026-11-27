@@ -1,0 +1,46 @@
+---
+import Chapter from '../layouts/Chapter.astro';
+---
+
+<Chapter slug="papers">
+  <p class="lead-cap">Both tools described here grew out of <em>Choose Your Filter!</em> (ZKM, February&ndash;August&nbsp;2025,
+  in cooperation with the Karlsruhe Institute of Technology). Eight historical works ran for six months on twelve computers,
+  and two open-source tools resulted.</p>
+  <h2>The two tools</h2>
+  <ul>
+    <li><strong>Exhibition VM Controller</strong> (MIT) &mdash; self-healing VMs with snapshot revert and in-guest monitoring.
+    <a href="https://github.com/zkmkarlsruhe/exhibition-vm-controller">github.com/zkmkarlsruhe/exhibition-vm-controller</a> &middot; DOI&nbsp;10.5281/zenodo.18652760</li>
+    <li><strong>Wayback Cache Proxy</strong> (MIT) &mdash; local caching, HTTPS interception, and web-archive replay for legacy
+    browsers. <a href="https://github.com/zkmkarlsruhe/wayback-cache-proxy">github.com/zkmkarlsruhe/wayback-cache-proxy</a></li>
+  </ul>
+  <h2>Papers</h2>
+  <p>Two peer-reviewed papers document the approach and six months of operation. The <em>IEEE&nbsp;Computer</em> article
+  is <strong>published</strong>; the iPRES paper was presented at iPRES&nbsp;2026 in September&nbsp;2026 (accepted; final
+  author version, not yet formally published).</p>
+  <ul>
+    <li><em>When the Internet Breaks Art: A Self-Healing Virtualization Framework.</em> Marc&nbsp;Schütze, <em>IEEE&nbsp;Computer</em>
+    59(9), pp.&nbsp;18&ndash;26, September&nbsp;2026 (cover feature, <em>Software Engineering in Generative Art</em>).
+    <a href="https://doi.org/10.1109/MC.2026.3691454">DOI&nbsp;10.1109/MC.2026.3691454</a>.</li>
+    <li><em>Keeping Net Art Alive: Self-Healing VMs and a Caching Wayback Proxy from Six Months of Exhibition Operation.</em>
+    Marc&nbsp;Schütze, <em>iPRES&nbsp;2026</em>, presented September&nbsp;2026.</li>
+  </ul>
+  <h2>Project whitepaper</h2>
+  <p>A longer, plain-language write-up of vmctl&rsquo;s concept, architecture, and conservation method is available as a
+  working draft, updated toward the v1 release.</p>
+  <p><a class="btn-dl" href="/whitepaper.pdf">Download the whitepaper <span class="meta">(PDF, draft)</span></a></p>
+  <h2>How to cite</h2>
+  <pre is:raw><code>@software&#123;schuetze2026vmctl,
+  author = &#123;Sch&#123;\"u&#125;tze, Marc&#125;,
+  title  = &#123;&#123;vmctl: A Browser-Based, AI-Assisted Research
+            Workbench for Born-Digital Art&#125;&#125;,
+  year   = &#123;2026&#125;,
+  url    = &#123;https://vmctl.org&#125;,
+  organization = &#123;&#123;ZKM | Center for Art and Media Karlsruhe&#125;&#125;,
+  note   = &#123;ZKM Open-Source project; builds on the ZKM
+            exhibition-vm-controller (MIT, DOI 10.5281/zenodo.18652760)&#125;
+&#125;</code></pre>
+  <div class="note"><span class="lbl">Stewardship &amp; lineage</span> vmctl is an official <strong>ZKM open-source project</strong>
+  (MIT), developed by <a href="https://zkm.de">Marc&nbsp;Schütze</a> at
+  ZKM&nbsp;|&nbsp;Center for Art and Media Karlsruhe, which stewards it for long-term continuity. It builds on and extends the MIT-licensed
+  exhibition-vm-controller, whose authorship and copyright notice are preserved as the licence requires.</div>
+</Chapter>

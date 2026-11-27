@@ -1,0 +1,48 @@
+---
+import Chapter from '../layouts/Chapter.astro';
+import Fig from '../components/Fig.astro';
+---
+
+<Chapter slug="workbench">
+  <p class="lead-cap">Before a conservator can choose a strategy, they have to know what a work actually depends on:
+  which libraries it loads, which addresses it contacts, how it fails when something is missing. The only reliable way
+  to learn that is to run the work in a faithful environment and watch it closely &mdash; and to be free to experiment
+  without fear of losing progress.</p>
+  <div class="note"><span class="lbl">First, analyse it</span> You do not have to start from a blank machine. The
+  family&rsquo;s analysis tool, <strong>artwork-autopsy</strong>, reads an unknown bundle &mdash; a zip, a disc image, a
+  loose folder &mdash; end to end and proposes <em>what</em> it is, <em>where</em> it begins, and which era of machine and
+  which <em>runtimes</em> it needs &mdash; a runtime being the player or plugin software a work cannot run without, such as
+  Flash, Director, or QuickTime. It decompiles the period runtimes &mdash; that is, reads their compiled programs back into
+  human-readable form &mdash; across Director, Flash, Java, QuickTime, VRML, .NET, Unity,
+  and reaches modern web art too (Electron apps, browser extensions). A work often ships its whole runtime beside
+  itself, so a <em>scoping specialist</em> tells the artwork apart from the bundled runtime. From the same evidence it
+  composes three views for three readers: a dependency manifest for the conservator, an asset catalogue for the researcher,
+  and <em>&ldquo;the artist&rsquo;s hand&rdquo;</em> for the art historian &mdash; the artist&rsquo;s own comments,
+  authorship, and contact URLs harvested from the source and decompiled code. That triage is the natural step
+  <em>before</em> the bench; it lives at its own home, <a href="https://autopsy.vmctl.org">autopsy.vmctl.org</a>. The
+  workbench is where you take its proposal and put it to the test on a real running machine.</div>
+  <p>Running a work to understand it makes a research tool the <em>opposite</em> of an exhibition tool.</p>
+  <div class="deflist">
+    <div class="row"><dt><abbr title="Exhibition VM Controller">evmctl</abbr></dt><dd>Exhibition VM Controller. Keeps one known-good state running unattended; silently reverts on any error; boots full-screen into the work. Built for uptime.</dd></div>
+    <div class="row"><dt><abbr title="Research VM Controller">rvmc</abbr></dt><dd>Research VM Controller (the system behind <strong>vmctl</strong>). A browser-based, AI-assisted workbench that exposes state, preserves every intermediate condition, and <strong>never resets a machine behind the researcher</strong>. Built for understanding.</dd></div>
+  </div>
+  <p>The two share their foundations &mdash; the same virtualisation, the same snapshot mechanism, a host-side
+  controller, and an in-guest helper: a small program running inside the virtual machine itself (the
+  &ldquo;guest&rdquo;) that the workbench can talk to &mdash; through a common core library, <code>vmctl-core</code>. rvmc deliberately
+  <strong>removes</strong> three things from the exhibition side: the autonomous full-screen player, automatic
+  roll-back, and the physical-installation autonomy (sensors, watchdog timers) a gallery needs.</p>
+  <div class="note"><span class="lbl">The guiding rule</span> A research VM must never silently reset state under a
+  researcher. Snapshots, roll-backs, and resets are <strong>always</strong> explicit actions.</div>
+  <Fig
+    n={1}
+    src="novnc-guest.png"
+    shot
+    alt="A legacy guest rendered live in the browser through rvmc's in-browser screen (noVNC). Because the screen is captured at the host level, it needs no cooperation from the old software inside the VM."
+  >
+    A legacy guest rendered live in the browser through rvmc&rsquo;s in-browser screen (noVNC). Because the
+    screen is captured at the host level, it needs no cooperation from the old software inside the VM.
+  </Fig>
+  <p>With a base to clone and a runbook in hand &mdash; whether from artwork-autopsy or from your own knowledge of the work
+  &mdash; a session runs from an empty project to a finished, portable conservation recipe. That session, step by step, is
+  the next chapter.</p>
+</Chapter>

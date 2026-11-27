@@ -1,0 +1,15 @@
+{
+  "name": "@vmctl/site-exhibition",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@vmctl/theme": "*",
+    "astro": "^5.12.0"
+  }
+}

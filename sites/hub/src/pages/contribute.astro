@@ -1,0 +1,139 @@
+---
+// /contribute — three lanes, work first (research rec 9: "contribute a work"
+// is the flagship CTA, code last). Contact is hello@vmctl.org only.
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Contribute — vmctl"
+  description="Three ways to contribute to vmctl: submit a born-digital artwork for analysis and revival, share conservation knowledge, or contribute code."
+>
+  <main class="content hub">
+    <article class="article" style="max-width: none">
+      <p class="eyebrow">Contribute</p>
+      <h1 class="title">This only works with company</h1>
+      <p class="standfirst" style="max-width: var(--maxread)">
+        The tools get sharper with every real work they see. There are three ways in &mdash; and
+        the most valuable one requires no code at all.
+      </p>
+
+      <div class="lanes">
+        <div class="lane flagship" id="work">
+          <h3>Contribute a work</h3>
+          <p class="who">For institutions, artists, and collectors holding a born-digital work.</p>
+          <p>
+            If you hold a software-based artwork &mdash; yours, your collection&rsquo;s, or one
+            you are responsible for &mdash; that no longer runs or that nobody dares to run,
+            that work is the highest-leverage contribution you can make. Bundle it as a single
+            zip with a short top-level description: title, artist, year, the runtime you believe
+            it uses, the intended host system, display and peripherals, and how it was meant to
+            behave. That description becomes a trusted, human-authored prior for the analysis.
+          </p>
+          <p><strong>What happens to a submitted work:</strong></p>
+          <ul>
+            <li>
+              The analysis module reads it end to end and produces a report: what it is, where
+              it begins, what machine it needs, every network host it reaches for. You get that
+              report back &mdash; it is useful even if nothing else happens.
+            </li>
+            <li>
+              Where feasible, the work moves onto the workbench: an era-correct virtual machine,
+              a revival attempt, and a written recipe for how to bring it back.
+            </li>
+            <li>
+              We <strong>never destroy or modify the original</strong>; all work happens on
+              copies. Nothing is published about your work without your agreement &mdash;
+              anonymized by default, credited only if you want it.
+            </li>
+          </ul>
+          <p>
+            Honesty about where we are: this is alpha software run by a small team at a museum,
+            not a service with a guaranteed turnaround. Some works will resist revival; a report
+            saying <em>why</em> is still a conservation result. Please confirm you hold the
+            rights to share the material.
+          </p>
+          <div class="cta-row">
+            <a class="start-btn" href="mailto:hello@vmctl.org">Write to hello@vmctl.org</a>
+          </div>
+        </div>
+
+        <div class="lane" id="knowledge">
+          <h3>Contribute knowledge</h3>
+          <p class="who">For conservators, restorers, and historians of the period.</p>
+          <p>
+            A legacy runtime &mdash; Director, Flash, Java, QuickTime, VRML, a native binary
+            format &mdash; is expert knowledge, and much of it lives only in people. What helps:
+          </p>
+          <ul>
+            <li>Case studies: a revival you did, what broke, what worked &mdash; the roadblocks are the valuable part.</li>
+            <li>Period-software lore: which plugin versions actually shipped, which installers survive, which quirks matter.</li>
+            <li>Testing: run the tools against real works and write a real bug report &mdash; what you did, what you expected, what happened. That is worth more than a dozen &ldquo;it doesn&rsquo;t work&rdquo;s.</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn-dl" href="mailto:hello@vmctl.org">hello@vmctl.org</a>
+          </div>
+        </div>
+
+        <div class="lane" id="code">
+          <h3>Contribute code</h3>
+          <p class="who">For developers.</p>
+          <p>
+            Everything is MIT-licensed and public at
+            <a href="https://github.com/zkmkarlsruhe">github.com/zkmkarlsruhe</a>: the analysis
+            module, the research workbench, the exhibition controller, and the shared core.
+            Useful entry points:
+          </p>
+          <ul>
+            <li>Not sure where to start? Open an issue in the repository you are interested in and ask.</li>
+            <li>Runtime modules: identification signatures, decompiler wiring, and environment recipes for a format you know &mdash; expressed as data, no engine changes needed.</li>
+            <li>Documentation: the <a href="https://docs.vmctl.org">docs site</a> is young; corrections and guides are welcome.</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn-dl" href="https://github.com/zkmkarlsruhe">Repositories</a>
+          </div>
+        </div>
+      </div>
+
+      <section id="use-case" style="max-width: var(--maxread)">
+        <h2>Tell us your use case</h2>
+        <p>
+          Before any work changes hands, it helps to know where you stand. Write to
+          <a href="mailto:hello@vmctl.org">hello@vmctl.org</a> and tell us:
+        </p>
+        <ul>
+          <li><strong>What collection</strong> &mdash; the institution or holding the works belong to.</li>
+          <li><strong>What kind of works</strong> &mdash; net art, CD-ROMs, installations, software
+          for a particular runtime such as Director, Flash or Java.</li>
+          <li><strong>What you want</strong> &mdash; to <em>archive</em> a work (understand and
+          document it), to <em>research</em> it (run it again on a period machine and study it), or
+          to <em>exhibit</em> it (keep it running unattended in a gallery).</li>
+        </ul>
+      </section>
+
+      <section id="feedback" style="max-width: var(--maxread)">
+        <h2>How to give feedback</h2>
+        <p>
+          Each tool has its own public repository on GitHub, and each repository has an issue
+          tracker &mdash; a public list of bug reports and requests where anyone can open an entry
+          and follow the answer:
+        </p>
+        <ul>
+          <li>Analyse: <a href="https://github.com/zkmkarlsruhe/artwork-autopsy/issues">github.com/zkmkarlsruhe/artwork-autopsy</a></li>
+          <li>Revive: <a href="https://github.com/zkmkarlsruhe/research-vm-controller/issues">github.com/zkmkarlsruhe/research-vm-controller</a></li>
+          <li>Exhibit: <a href="https://github.com/zkmkarlsruhe/exhibition-vm-controller/issues">github.com/zkmkarlsruhe/exhibition-vm-controller</a></li>
+        </ul>
+        <p>
+          If you would rather not use GitHub, or the feedback concerns a work that should not be
+          discussed in public, write to <a href="mailto:hello@vmctl.org">hello@vmctl.org</a>.
+        </p>
+      </section>
+
+      <div class="note" style="max-width: var(--maxread)">
+        <span class="lbl">Get in touch</span>
+        One address for everything: <a href="mailto:hello@vmctl.org">hello@vmctl.org</a> &mdash;
+        a work to analyse, an institution that wants to partner or host, or a runtime you know
+        better than we do.
+      </div>
+    </article>
+  </main>
+</Base>

@@ -1,0 +1,77 @@
+---
+// Pillar home — what the tool is (in museum language), who it is for,
+// entry into the reading path, honest status, contribute link.
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="artwork-autopsy — read a born-digital work before you run it"
+  description="artwork-autopsy is open-source software that reads an unknown born-digital artwork — without ever running it — and hands you a plain proposal for bringing it back: what it is, which file starts it, the era of machine it needs, and the servers it depends on. Analysis only; MIT; part of the vmctl family."
+>
+  <main class="content">
+    <div class="cover">
+      <div class="cover-hero">
+        <div class="cover-text">
+          <p class="kicker">The analysis tool of the vmctl family</p>
+          <h1>Read a work before you run it</h1>
+          <p class="abstract">Born-digital artworks &mdash; pieces made of software and files rather
+          than canvas or film &mdash; reach a collection as a zip, a burned CD, a folder copied off an
+          old hard drive. Often nobody can say what exactly is inside, which file starts it, or
+          whether it would still run. <strong>artwork-autopsy</strong> reads such a work end to end
+          &mdash; without ever running it &mdash; and hands you a proposal for bringing it back: what
+          it is, where it begins, the era of machine it needs, and the tools to point at it. It never
+          touches the work, and never decides anything for you.</p>
+          <p class="abstract">It is the first step of what the <a href="https://vmctl.org">vmctl</a>
+          family calls <strong>agentic restoration</strong>: AI <em>agents</em> &mdash; programs that
+          work through a task step by step, deciding for themselves what to look at next &mdash; do
+          the reading here, and the reviving next door in the
+          <a href="https://research.vmctl.org">research workbench</a>. Nothing an agent concludes is
+          applied on its own; every finding arrives as a proposal, with the evidence it rests on.</p>
+          <p class="byline">A standalone, MIT-licensed open-source tool in the
+          <a href="https://vmctl.org">vmctl</a> family by
+          <strong><a href="https://zkm.de">Marc Schütze</a></strong>, ZKM&nbsp;|&nbsp;Karlsruhe.
+          Written for conservators, researchers, and art historians &mdash; the triage that saves a
+          conservator&rsquo;s first days, in front of the
+          <a href="https://research.vmctl.org">research workbench</a> &mdash; but it stands alone.
+          <br /><span class="badge">published alpha</span>&ensp;running today, honestly mid-build
+          &mdash; see <a href="/status/">where it stands</a>.</p>
+          <div class="cta-row">
+            <a class="start-btn" href="/artifacts/">Start reading</a>
+            <a class="btn-dl" href="https://vmctl.org/contribute/">Contribute an artwork &rarr;</a>
+          </div>
+        </div>
+        <div class="cover-fig">
+          <figure class="fig layerfig">
+            <svg viewBox="0 0 380 384" role="img" aria-label="artwork-autopsy reads an unknown work with deterministic tools and one AI analyst, emitting three artifacts handed to the research workbench">
+              <defs><marker id="ahc" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path class="ld-arrowhead" d="M0,0 L7,3 L0,6 Z"/></marker></defs>
+              <rect class="ld-ctrl" x="90" y="16" width="200" height="52" rx="7"/><text class="ld-ctrl-t" x="190" y="40" text-anchor="middle">Unknown work</text><text class="ld-label" x="190" y="57" text-anchor="middle">zip &middot; disc image &middot; folder</text>
+              <path class="ld-arrow" d="M190,68 L190,98" marker-end="url(#ahc)"/>
+              <rect class="ld-immutable" x="70" y="98" width="240" height="62" rx="8"/><text class="ld-immutable-t" x="190" y="124" text-anchor="middle">artwork-autopsy</text><text class="ld-immutable-t" x="190" y="142" text-anchor="middle" font-weight="400" font-size="12">mechanical read &rarr; AI analyst</text>
+              <path class="ld-arrow" d="M190,160 L190,190" marker-end="url(#ahc)"/>
+              <rect class="ld-group1" x="58" y="190" width="264" height="38" rx="6"/><text class="ld-ctrl-t" x="190" y="214" text-anchor="middle">1&#8194;Per-work knowledge base</text>
+              <rect class="ld-group1" x="58" y="236" width="264" height="38" rx="6"/><text class="ld-ctrl-t" x="190" y="260" text-anchor="middle">2&#8194;Runbook</text>
+              <rect class="ld-group1" x="58" y="282" width="264" height="38" rx="6"/><text class="ld-ctrl-t" x="190" y="306" text-anchor="middle">3&#8194;Suggestions</text>
+              <path class="ld-arrow" d="M190,320 L190,348" marker-end="url(#ahc)"/>
+              <text class="ld-label" x="190" y="370" text-anchor="middle">&rarr; handed to the research workbench (rvmc)</text>
+            </svg>
+            <figcaption><span class="num">Figure 1.</span> What the tool does: read an unknown work
+            end to end, and propose how to bring it back &mdash; as three documents a researcher can
+            act on. A proposal, never an automatic change to the work.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="path">
+        <h2>The reading path &mdash; 6 short chapters</h2>
+        <div class="grid">
+          <a class="pe" href="/artifacts/"><span class="n">1</span><span class="x"><span class="t">What you get back</span><span class="d">Three documents and three audience views &mdash; a proposal, never an applied change.</span></span></a>
+          <a class="pe" href="/the-loop/"><span class="n">2</span><span class="x"><span class="t">How it reads a work</span><span class="d">Mechanical fact-finding first, then one AI analyst that judges the evidence.</span></span></a>
+          <a class="pe" href="/worked-example/"><span class="n">3</span><span class="x"><span class="t">A worked autopsy</span><span class="d">A Director piece, taken blind &mdash; the whole argument in one run.</span></span></a>
+          <a class="pe" href="/boundary/"><span class="n">4</span><span class="x"><span class="t">It reads, it doesn&rsquo;t run</span><span class="d">Why the analysis never runs the artwork &mdash; and what happens next door.</span></span></a>
+          <a class="pe" href="/under-the-hood/"><span class="n">5</span><span class="x"><span class="t">Under the hood</span><span class="d">For builders and contributors &mdash; how the machinery is put together.</span></span></a>
+          <a class="pe" href="/status/"><span class="n">6</span><span class="x"><span class="t">Where it stands</span><span class="d">Honest status, what is in progress, and how to help.</span></span></a>
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>

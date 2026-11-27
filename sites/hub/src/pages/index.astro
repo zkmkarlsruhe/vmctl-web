@@ -1,0 +1,221 @@
+---
+// vmctl.org hub — router, not essay (web-overhaul-research.md, rec 1).
+// Sections: hero / three pillars / open source as conservation / contribute
+// teaser / Lab Notes teaser. The origin essay lives at /story.
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const notes = (await getCollection('lab-notes'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base
+  title="vmctl — understand, revive, and exhibit born-digital artworks"
+  description="Open-source conservation tooling from ZKM | Center for Art and Media Karlsruhe: automated analysis of born-digital artworks, a revival workbench, and gallery-ready playback."
+>
+  <main class="content hub">
+    <div class="cover">
+      <div class="cover-hero">
+        <div class="cover-text">
+          <p class="kicker">A ZKM open-source project</p>
+          <h1>Understand, revive, and exhibit born-digital artworks</h1>
+          <p class="abstract">
+            Many artworks made with computers &mdash; CD-ROMs, net art, software installations
+            &mdash; can no longer be shown, because the computers, browsers, and servers they
+            were made for are gone. vmctl is a set of free, open tools from
+            ZKM&nbsp;|&nbsp;Center for Art and Media Karlsruhe that helps museums and
+            researchers work out what such an artwork needs, get it running again on a faithful
+            recreation of its original machine, and keep it running through the months of an
+            exhibition &mdash; without anyone standing next to it.
+          </p>
+          <div class="cta-row">
+            <a class="start-btn" href="#pillars">Meet the three tools</a>
+            <a class="btn-dl" href="/story/">Where this came from</a>
+          </div>
+        </div>
+        <div class="cover-fig">
+          <figure class="fig">
+            <div class="frame">
+              <img
+                src="/figures/hero-triptych.png"
+                alt="Three panels side by side: an analysis report summarising a work's identity and behaviour, the flow-graph viewer showing the work's files and network connections as wired boxes, and the restored work running fullscreen inside its period Windows XP machine."
+                width="1604"
+                height="700"
+                loading="eager"
+              />
+            </div>
+            <figcaption>
+              A work&rsquo;s path through the tools: what it is, what it reaches for, and running
+              again.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <article class="article" style="max-width: none">
+      <section class="hub-sec" id="how-it-fits">
+        <figure class="fig" style="max-width: 54rem">
+          <svg viewBox="0 0 720 134" role="img" aria-label="The three stages: an unknown artwork goes through analysis, then revival on a period virtual machine, then unattended exhibition playback.">
+            <defs><marker id="hub-ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path class="ld-arrowhead" d="M0,0 L7,3 L0,6 Z"></path></marker></defs>
+            <rect class="ld-host" x="8" y="34" width="150" height="52" rx="6"></rect>
+            <text class="ld-ctrl-t" x="83" y="64" text-anchor="middle">unknown work</text>
+            <text class="ld-label" x="83" y="104" text-anchor="middle">a folder, a disc, a drive</text>
+            <path class="ld-arrow" d="M158,60 L196,60" marker-end="url(#hub-ah)"></path>
+            <rect class="ld-ctrl" x="198" y="34" width="140" height="52" rx="6"></rect>
+            <text class="ld-ctrl-t" x="268" y="64" text-anchor="middle">Analyse</text>
+            <text class="ld-label" x="268" y="104" text-anchor="middle">what is it, what does it need</text>
+            <path class="ld-arrow" d="M338,60 L376,60" marker-end="url(#hub-ah)"></path>
+            <rect class="ld-ctrl" x="378" y="34" width="140" height="52" rx="6"></rect>
+            <text class="ld-ctrl-t" x="448" y="64" text-anchor="middle">Revive</text>
+            <text class="ld-label" x="448" y="104" text-anchor="middle">run it on its period machine</text>
+            <path class="ld-arrow" d="M518,60 L556,60" marker-end="url(#hub-ah)"></path>
+            <rect class="ld-immutable" x="558" y="34" width="154" height="52" rx="6"></rect>
+            <text class="ld-immutable-t" x="635" y="64" text-anchor="middle">Exhibit</text>
+            <text class="ld-label" x="635" y="104" text-anchor="middle">months unattended in a gallery</text>
+          </svg>
+          <figcaption>
+            One artwork, three stages: each stage hands a verified result to the next.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="hub-sec" id="pillars">
+        <div class="pillars">
+          <a class="pillar" href="https://autopsy.vmctl.org">
+            <h3>Analyse</h3>
+            <span class="tool">artwork-autopsy &middot; <span class="badge">published alpha</span></span>
+            <p>
+              Hand it an unknown bundle and it reads the work end to end: what it is, where it
+              begins, what machine it needs, and every server it quietly calls.
+            </p>
+            <p class="aud">For conservators triaging a work they&rsquo;ve never seen run.</p>
+            <figure class="fig">
+              <div class="frame">
+                <img
+                  src="/figures/analysis-report-verdict.png"
+                  alt="An analysis report scrolled to its verdict: identity, what the work does, and how it behaves, with file paths and network endpoints listed as evidence."
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                />
+              </div>
+            </figure>
+            <span class="go">Open autopsy.vmctl.org &rarr;</span>
+          </a>
+          <a class="pillar" href="https://research.vmctl.org">
+            <h3>Revive</h3>
+            <span class="tool">Research VM Controller &middot; <span class="badge">alpha</span></span>
+            <p>
+              Build the era-correct machine in your browser, run the work, watch what it reaches
+              for, try things and roll them back &mdash; then write the revival down as a
+              shareable recipe.
+            </p>
+            <p class="aud">For researchers and conservators doing the actual revival.</p>
+            <figure class="fig">
+              <div class="frame">
+                <img
+                  src="/figures/revival-workbench.png"
+                  alt="The Research VM Controller workbench: a project page with the intake pipeline — identity, the original bundle, analysis, base VM, helpers — laid out as steps."
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                />
+              </div>
+            </figure>
+            <span class="go">Open research.vmctl.org &rarr;</span>
+          </a>
+          <a class="pillar" href="https://exhibition.vmctl.org">
+            <h3>Exhibit</h3>
+            <span class="tool">Exhibition VM Controller &middot; <span class="badge">published</span></span>
+            <p>
+              Show a work that&rsquo;s understood: a virtual machine &mdash; a software copy of
+              the work&rsquo;s original computer &mdash; that runs unattended for the months a
+              show is open and puts itself back into a known-good state within seconds of any
+              crash.
+            </p>
+            <p class="aud">For curators and gallery technicians keeping a show running.</p>
+            <figure class="fig">
+              <div class="frame">
+                <img
+                  src="/figures/gallery-computer-station.jpg"
+                  alt="A period computer workstation installed in a darkened gallery: monitor, speakers, and desk lamp on a desk, lit only by the screen."
+                  width="800"
+                  height="533"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>Photo: Joe Miletzki</figcaption>
+            </figure>
+            <span class="go">Open exhibition.vmctl.org &rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="hub-sec" id="open-source">
+        <h2>Open source, because a conservation record you can&rsquo;t inspect is not a record</h2>
+        <p style="max-width: var(--maxread)">
+          A museum that conserves cultural heritage with closed tools takes on a second
+          preservation risk: the tool itself. If no one can see what an analysis did, what a
+          revival changed, or how a machine was rebuilt, the conservation record ends where the
+          vendor&rsquo;s software begins &mdash; and dies with it. Every part of vmctl is
+          MIT-licensed and public: the analysis, the workbench, the exhibition controller, and
+          the recipes that carry a revival between them. Nothing proprietary stands between you
+          and the artwork &mdash; reports are plain web pages, machines are standard
+          virtual-machine files any emulator can open.
+        </p>
+        <h3 style="max-width: var(--maxread)">A ZKM project, open source</h3>
+        <p style="max-width: var(--maxread)">
+          vmctl is developed and maintained at ZKM&nbsp;|&nbsp;Center for Art and Media Karlsruhe,
+          which stewards it for long-term continuity. All of it is released under the MIT licence,
+          a permissive open-source licence: anyone may use, study, change and pass on the software.
+          To have a say, open an issue &mdash; a public report or request &mdash; on the GitHub
+          repository of the tool concerned, or write to
+          <a href="mailto:hello@vmctl.org">hello@vmctl.org</a>. The code, the recipes and the
+          virtual-machine files are open formats, so the work stays usable even if the project
+          ends.
+        </p>
+        <div class="cite-box" style="max-width: var(--maxread)">
+          <span class="lbl">Cite this software</span>
+          <!-- TODO: render from CITATION.cff + Zenodo DOI once minted -->
+          Latest release: <a href="https://github.com/zkmkarlsruhe/vmctl/releases/tag/v2026.09.08">v2026.09.08</a>.
+          Citation entry: <a href="https://github.com/zkmkarlsruhe/vmctl/blob/main/CITATION.cff">CITATION.cff</a>.
+        </div>
+      </section>
+
+      <section class="hub-sec" id="contribute-teaser">
+        <h2>Contribute &mdash; a work first, code last</h2>
+        <p style="max-width: var(--maxread)">
+          The most valuable contribution is not a pull request. It is a work: an artwork slipping
+          away, a collection nobody can run anymore, period-software knowledge that lives only in
+          your head. There are three ways in &mdash; contribute a work, contribute knowledge,
+          contribute code.
+        </p>
+        <div class="cta-row">
+          <a class="start-btn" href="/contribute/">How to contribute</a>
+        </div>
+      </section>
+
+      <section class="hub-sec" id="lab-notes-teaser">
+        <h2>Lab Notes</h2>
+        <ul class="notes-list" style="max-width: var(--maxread)">
+          {notes.map((n) => (
+            <li>
+              <a class="card-link" href={`/lab-notes/${n.id}/`}>
+                <time datetime={fmt(n.data.date)}>{fmt(n.data.date)}</time>
+                <span>
+                  <span class="nt">{n.data.title}</span>
+                  <span class="ns">{n.data.summary}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p style="margin-top: .9rem"><a href="/lab-notes/">All Lab Notes &rarr;</a></p>
+      </section>
+    </article>
+  </main>
+</Base>

@@ -1,0 +1,66 @@
+---
+// Chapter 1 — ported from build_exhibition.py (slug "problem"); plain-language
+// glosses added per style rule (net-art platforms, virtual machine).
+import Chapter from '../components/Chapter.astro';
+---
+
+<Chapter slug="problem">
+  <p class="lead-cap">
+    A growing part of contemporary art exists only as software: net-art, CD-ROM works, Flash and Shockwave
+    pieces, early Java&ndash;QuickTime integrations, browser-based installations &mdash; works built on
+    software platforms that have since disappeared. To <em>exhibit</em> such a work is to keep one
+    known-good state running unattended for the months a show is open &mdash; through crashes, frozen
+    operating systems, and visitors who leave it in strange states &mdash; and to recover automatically,
+    every time, without a technician on call.
+  </p>
+  <figure class="fig">
+    <div class="frame">
+      <img
+        src="/figures/jodi.jpg"
+        alt="A browser-based work from JODI's Wrong Browser series projected at the exhibition Choose Your Filter! — output produced by code that only runs in a period browser, on a machine that must keep running for months."
+        loading="lazy"
+      />
+    </div>
+    <figcaption>
+      <span class="num">Figure 1.</span> A browser-based work from JODI&rsquo;s <em>Wrong Browser</em> series
+      projected at the exhibition <em>Choose Your Filter!</em> &mdash; output produced by code that only runs
+      in a period browser, on a machine that must keep running for months.
+    </figcaption>
+  </figure>
+  <h2>A different problem from research</h2>
+  <p>Keeping software-based art alive is really <strong>two</strong> tasks, and they pull in opposite directions:</p>
+  <ul>
+    <li>
+      <strong>Researching</strong> a work means opening it up: exposing its state, trying things, breaking
+      them, rolling back &mdash; with nothing resetting your work behind your back. That is the job of the
+      <a href="https://research.vmctl.org">Research VM Controller</a>.
+    </li>
+    <li>
+      <strong>Exhibiting</strong> a work is the mirror image: keep exactly one verified state running, hide
+      all the machinery, and on any error return instantly to that state. That is the job described here.
+    </li>
+  </ul>
+  <p>
+    The <strong>exhibition-vm-controller</strong> (evmctl) is the tool for the second task &mdash; built at
+    ZKM for a real exhibition and proven across twelve computers over six months. It is deliberately
+    autonomous: it starts straight into the artwork, full-screen, and silently heals itself.
+  </p>
+  <h2>One lifecycle, three tools</h2>
+  <p>
+    A born-digital work moves along a single path: <strong>analysis &rarr; workbench &rarr; exhibition</strong>.
+    The <a href="https://autopsy.vmctl.org">analysis module</a> examines an unknown work and says what it
+    needs; the <a href="https://research.vmctl.org">research workbench</a> is where a conservator rebuilds
+    and verifies it, state sacred and nothing resetting behind their back; and evmctl is the last stage
+    &mdash; the locked, auto-recovering runner a museum switches on each morning. A verified, frozen
+    result crosses that seam as a checksum-signed bundle: promoted in the workbench, copied to the gallery
+    machine by hand, and installed there with <code>evmctl-import</code> (see the
+    <a href="/architecture/">architecture</a> chapter).
+  </p>
+  <div class="note">
+    <span class="lbl">Lineage</span> evmctl is <strong>ZKM Open Source</strong> (MIT) and the
+    <em>original</em> system the vmctl family grew out of &mdash; its &ldquo;north star&rdquo;. The research
+    workbench was factored out of it onto a shared core, <code>vmctl-core</code>, and evmctl now runs on that
+    same core too, so a verified result <em>promotes</em> from workbench to exhibition rather than being
+    ported. This site describes evmctl on its own terms.
+  </div>
+</Chapter>

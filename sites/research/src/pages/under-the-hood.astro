@@ -1,0 +1,105 @@
+---
+import Chapter from '../layouts/Chapter.astro';
+import Fig from '../components/Fig.astro';
+import { HUB } from '../chapters';
+---
+
+<Chapter slug="under-the-hood">
+  <div class="note"><span class="lbl">For implementers</span> This chapter steps off the main reading path. It is for
+  the engineer or sysadmin who has to <em>stand the thing up</em> &mdash; not for the conservator who simply opens the
+  bench. If that is not you, the <a href="/papers/">research &amp; papers</a> chapter is the better next stop.</div>
+  <p class="lead-cap">Under the surface, rvmc is two tiers: a shared <strong>control plane</strong>, set up once per
+  installation, fronting an isolated <strong>work area</strong> for each project or student group. The shape is deliberately
+  generic and configuration-driven, so any institution can host it on its own hardware.</p>
+  <Fig
+    n={1}
+    src="architecture.png"
+    alt="The two tiers of rvmc: a shared control plane (gateway, identity, image catalogue, project provisioner, AI gateway) fronts an isolated work area per project; each work area runs one or more period-OS virtual machines, with a single tool library feeding both the AI chat and the code editor."
+  >
+    The two tiers of rvmc: a shared control plane (gateway, identity, image catalogue, project
+    provisioner, AI gateway) fronts an isolated work area per project; each work area runs one or more
+    period-OS virtual machines, with a single tool library feeding both the AI chat and the code editor.
+  </Fig>
+  <h2>The two tiers</h2>
+  <p>The <strong>control plane</strong>, one per installation, holds a registry of projects and a catalogue of read-only
+  master images, an idempotent <em>provisioner</em> that creates and tears down each project&rsquo;s work area, and the
+  shared front door: single sign-on, a web gateway routing by path, and a model gateway that reaches the AI by a swappable
+  alias. Each <strong>work area</strong>, one per project, runs a controller that owns the project&rsquo;s VMs and its tool
+  library, plus the things a researcher touches: a live in-browser screen per VM, a browser code editor with an AI
+  assistant, a network monitor, snapshot management, and a local web-archive cache.</p>
+  <h2>One tool library, two surfaces</h2>
+  <p>A single collection of tools &mdash; controlling the VM, acting inside the guest, and the project&rsquo;s own analysis
+  helpers, over ninety project-scoped tools in all &mdash; is exposed over the open <strong>Model Context Protocol (MCP)</strong>,
+  and the <em>same</em> collection feeds both the chat assistant and the editor&rsquo;s AI. Access follows identity: a <em>researcher</em> works within their
+  own project; a project <em>admin</em> holds the destructive and onboarding operations; a <em>master</em> operates across
+  all projects.</p>
+  <h2>What you actually stand up</h2>
+  <p>A conservation tool that leans on someone else&rsquo;s cloud can rot the same way the art does, so the whole stack is
+  built to be <strong>self-hosted</strong>: one Linux host with Docker and hardware virtualisation brings up everything it
+  needs, and nothing reaches outside the institution unless the institution wires it there.</p>
+  <figure class="fig layerfig"><svg viewBox="0 0 800 430" role="img" aria-label="The deployed vmctl stack on one host: a self-hosted control plane fronting an isolated work area per project, with per-project network isolation">
+  <defs><marker id="ah3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path class="ld-arrowhead" d="M0,0 L7,3 L0,6 Z"></path></marker></defs>
+  <rect class="ld-host" x="8" y="8" width="784" height="414" rx="10"></rect>
+  <text class="ld-grouptitle" x="776" y="28" text-anchor="end">One Linux host &middot; Docker + libvirt/KVM</text>
+  <rect class="ld-ctrl" x="40" y="44" width="712" height="36" rx="7"></rect><text class="ld-ctrl-t" x="396" y="66" text-anchor="middle">Traefik &mdash; TLS + routing &middot; forward-auth at every route</text>
+  <rect class="ld-group2" x="40" y="96" width="712" height="92" rx="8"></rect><text class="ld-grouptitle" x="56" y="116">Shared control plane &mdash; one per installation (no third-party services)</text>
+  <rect class="ld-ctrl" x="56" y="134" width="128" height="44" rx="6"></rect><text class="ld-ctrl-t" x="120" y="153" text-anchor="middle">Authentik</text><text class="ld-label" x="120" y="169" text-anchor="middle">SSO &middot; federable</text>
+  <rect class="ld-ctrl" x="194" y="134" width="128" height="44" rx="6"></rect><text class="ld-ctrl-t" x="258" y="153" text-anchor="middle">LiteLLM</text><text class="ld-label" x="258" y="169" text-anchor="middle">model gateway</text>
+  <rect class="ld-ctrl" x="332" y="134" width="128" height="44" rx="6"></rect><text class="ld-ctrl-t" x="396" y="153" text-anchor="middle">OWUI</text><text class="ld-label" x="396" y="169" text-anchor="middle">chat</text>
+  <rect class="ld-ctrl" x="470" y="134" width="128" height="44" rx="6"></rect><text class="ld-ctrl-t" x="534" y="153" text-anchor="middle">CrowdSec</text><text class="ld-label" x="534" y="169" text-anchor="middle">defence</text>
+  <rect class="ld-ctrl" x="608" y="134" width="128" height="44" rx="6"></rect><text class="ld-ctrl-t" x="672" y="153" text-anchor="middle">Controller</text><text class="ld-label" x="672" y="169" text-anchor="middle">FastAPI &middot; libvirt</text>
+  <rect class="ld-group1" x="40" y="214" width="348" height="196" rx="8"></rect><text class="ld-grouptitle" x="56" y="234">Project A &mdash; own network proj_A</text>
+  <rect class="ld-ctrl" x="64" y="248" width="300" height="40" rx="6"></rect><text class="ld-ctrl-t" x="214" y="272" text-anchor="middle">code-server &mdash; editor + terminal</text>
+  <rect class="ld-ctrl" x="64" y="300" width="300" height="40" rx="6"></rect><text class="ld-ctrl-t" x="214" y="324" text-anchor="middle">wbc proxy + pywb &mdash; archive replay</text>
+  <rect class="ld-immutable" x="64" y="352" width="300" height="40" rx="6"></rect><text class="ld-immutable-t" x="214" y="376" text-anchor="middle">period-OS VM &mdash; noVNC, isolated net</text>
+  <rect class="ld-group1" x="404" y="214" width="348" height="196" rx="8"></rect><text class="ld-grouptitle" x="420" y="234">Project B &mdash; own network proj_B</text>
+  <rect class="ld-ctrl" x="428" y="248" width="300" height="40" rx="6"></rect><text class="ld-ctrl-t" x="578" y="272" text-anchor="middle">code-server &mdash; editor + terminal</text>
+  <rect class="ld-ctrl" x="428" y="300" width="300" height="40" rx="6"></rect><text class="ld-ctrl-t" x="578" y="324" text-anchor="middle">wbc proxy + pywb &mdash; archive replay</text>
+  <rect class="ld-immutable" x="428" y="352" width="300" height="40" rx="6"></rect><text class="ld-immutable-t" x="578" y="376" text-anchor="middle">period-OS VM &mdash; noVNC, isolated net</text>
+  <text class="ld-label" x="396" y="206" text-anchor="middle">projects isolated &mdash; A &#8646; B blocked (no route, no DNS)</text>
+  <path class="ld-arrow" d="M396,80 L396,96" marker-end="url(#ah3)"></path>
+  <path class="ld-arrow" d="M180,188 L180,214" marker-end="url(#ah3)"></path>
+  <path class="ld-arrow" d="M612,188 L612,214" marker-end="url(#ah3)"></path>
+  </svg><figcaption><span class="num">Figure 1.</span> The deployed stack on one host. A shared self-hosted control plane fronts an isolated work
+  area per project; each project gets its own Docker network, so projects cannot reach one another even though Traefik
+  routes into all of them. Bring your own model (behind LiteLLM) and your own login (federated through Authentik).</figcaption></figure>
+  <div class="legend"><span class="li"><span class="sw" style="background:var(--paper)"></span> Shared control plane</span>
+  <span class="li"><span class="sw" style="background:var(--accent-soft)"></span> Isolated per-project work area</span>
+  <span class="li"><span class="sw l1"></span> Period-OS virtual machine</span></div>
+  <div class="deflist">
+    <div class="row"><dt>Traefik</dt><dd>The reverse proxy &mdash; TLS and path-based routing, with forward-authentication in front
+    of every route.</dd></div>
+    <div class="row"><dt>Authentik</dt><dd>Single sign-on for everything. It can stand alone, or broker an institution&rsquo;s
+    existing federated login (eduGAIN, SURFconext) so researchers use the accounts they already have.</dd></div>
+    <div class="row"><dt>LiteLLM</dt><dd>The model gateway, and the integration seam. The deployer connects their <em>own</em>
+    backend behind it; the rest of the system reaches a model by a swappable alias.</dd></div>
+    <div class="row"><dt>OWUI</dt><dd>The chat interface, offering whatever models LiteLLM exposes.</dd></div>
+    <div class="row"><dt>CrowdSec</dt><dd>Collaborative intrusion defence on the public edge.</dd></div>
+    <div class="row"><dt>Controller</dt><dd>The research controller itself (FastAPI). It runs on the host rather than in a container,
+    because it drives the host&rsquo;s libvirt/KVM directly; Traefik routes the app domain to it.</dd></div>
+  </div>
+  <h2>Bring your own model, your own login</h2>
+  <p>The stack ships the <em>gateway</em>, not the models. LiteLLM starts with an empty model list; the institution wires in
+  whatever it accepts &mdash; a fully self-hosted backend (Ollama, vLLM, llama.cpp) for a no-third-party deployment, a
+  managed academic inference service, or a provider account. Because the controller hardcodes nothing and reaches the model
+  by alias, swapping backends is a one-line change. Identity works the same way: log in locally, or broker the
+  institution&rsquo;s federation. Nothing is locked to one vendor.</p>
+  <h2>Isolation by default</h2>
+  <p>Each project&rsquo;s containers run on their <strong>own Docker network</strong>, not a shared one. It matters: the
+  in-project code editor runs with an integrated terminal and no internal auth, so on a shared network a member of one
+  project could reach another project&rsquo;s services directly. Per-project networks make that impossible at the Docker
+  layer &mdash; cross-project traffic has no route and cross-project names don&rsquo;t even resolve. Traefik is connected
+  into every project network so it can still route users in, but the projects cannot reach each other.</p>
+  <h2>Ingress decoupled from compute</h2>
+  <p>The public front door is split from the heavy lifting. A tiny <strong>ingress</strong> node &mdash; a pure proxy, no
+  virtualisation &mdash; holds the stable public address, the domain, and the TLS certificates, and tunnels back to the
+  <strong>compute</strong> host where the VMs actually run. The public address stays put even if the compute moves between
+  institutions, and the compute host (the one part that truly needs hardware virtualisation) can live wherever the RAM and
+  KVM are. Most VMs run via libvirt/KVM; the q800 backend runs the 68k Mac emulator (QEMU&rsquo;s Quadra&nbsp;800
+  machine) from a pinned container image, the classic-Mac emulators SheepShaver and Basilisk&nbsp;II run as supervised
+  processes, and a generic process backend runs other emulators started from one command line, such as MAME or FS-UAE.
+  A documented REST API (OpenAPI,
+  per-project tokens) lets researchers script the bench. Standing it up is a config file, your own DNS, and your own model
+  &mdash; and the institutions and people who make that worth doing are over on the
+  <a href={HUB}>vmctl family hub</a>.</p>
+</Chapter>

@@ -1,0 +1,97 @@
+---
+import Chapter from '../layouts/Chapter.astro';
+import Fig from '../components/Fig.astro';
+---
+
+<Chapter slug="walkthrough">
+  <p class="lead-cap">A researcher works entirely in the browser. The walkthrough below follows the path from creating
+  a project to producing the deliverable, the way the <em>web3d / VRML</em> conservation work was actually done.</p>
+  <div class="note"><span class="lbl">Note on figures</span> The screenshots show the <em>guests and tools</em> a session
+  drives, not rvmc&rsquo;s own web interface.</div>
+  <div class="steps">
+    <div class="step"><div class="head"><span class="no"></span><h3>Create a project</h3></div>
+    <p>In practice a <em>project is one artwork</em>. It is a private realm: its own version-controlled workspace (tools,
+    notes, data), its own access group, and a code editor pre-seeded with a plugin skeleton. Students or collaborators are
+    scoped to their own project and nothing else.</p></div>
+
+    <div class="step"><div class="head"><span class="no"></span><h3>Pick a golden base and clone it</h3></div>
+    <p>Choose a verified base &mdash; a sealed, ready-made master copy of a period system, called a <em>golden image</em>
+    (the next chapter explains these) &mdash; say &ldquo;let&rsquo;s try Windows&nbsp;XP&rdquo; &mdash; and the system makes an instant
+    clone: a copy created in seconds that stores only what you change. Your VM boots in seconds, isolated on its own network.</p>
+    <Fig
+      n={1}
+      src="golden-win10.png"
+      shot
+      alt="A verified golden base booted clean — here Windows 10 at full resolution with working drivers, one of several period bases you can clone from."
+    >
+      A verified golden base booted clean &mdash; here Windows&nbsp;10 at full resolution with working
+      drivers, one of several period bases you can clone from.
+    </Fig></div>
+
+    <div class="step"><div class="head"><span class="no"></span><h3>Drive the machine in your browser</h3></div>
+    <p>The VM&rsquo;s screen appears live in a browser tab. You operate the old system directly &mdash; no remote desktop
+    software inside the guest, no local install.</p></div>
+
+    <div class="step"><div class="head"><span class="no"></span><h3>Bring the work up &mdash; install period runtimes</h3></div>
+    <p>Most early-2000s works need a period plugin. The workbench keeps a catalogue of era-correct runtimes (Flash, Java,
+    QuickTime, Shockwave, 3D players) with their provenance, and can install them &mdash; on Windows, even by clicking
+    through an installer&rsquo;s dialogs automatically.</p>
+    <Fig
+      n={2}
+      src="cosmo-install.png"
+      shot
+      alt="Installing the period Cosmo Player 3D plugin inside Windows XP during the VRML conservation work — a dependency the artwork cannot run without."
+    >
+      Installing the period Cosmo Player 3D plugin inside Windows&nbsp;XP during the VRML conservation
+      work &mdash; a dependency the artwork cannot run without.
+    </Fig></div>
+
+    <div class="step"><div class="head"><span class="no"></span><h3>Watch the network</h3></div>
+    <p>Each VM sits on an isolated network you can observe three ways: passive packet capture, an intercepting proxy that
+    can decrypt HTTPS (via a certificate trusted inside the guest) and replay pages from a web archive, and stand-in
+    services for servers that are gone. Answering <em>what</em> a dead server once served is a separate, shared piece:
+    <strong>wayback-mcp</strong>, a small service over the Internet&nbsp;Archive (four read-only tools, speaking
+    the Model Context Protocol &mdash; an open standard that lets AI assistants call tools) the analyst queries to find the
+    right archived snapshots &mdash; distinct from the guest-side wayback-cache-proxy that then replays them back into the
+    running VM.</p>
+    <Fig
+      n={3}
+      src="network-devtools.png"
+      shot
+      alt="Tracing a work's live network requests — the kind of forensic observation that reveals which dead services a piece depends on."
+    >
+      Tracing a work&rsquo;s live network requests &mdash; the kind of forensic observation that reveals
+      which dead services a piece depends on.
+    </Fig></div>
+
+    <div class="step"><div class="head"><span class="no"></span><h3>Put the AI assistant to work &mdash; inside the guest</h3></div>
+    <p>An AI assistant works <em>inside</em> the running machine over a host-only channel: reading files, running commands,
+    reading the registry, installing software, and watching the network. The same tool library feeds both the chat and the
+    AI built into the code editor; the model is reached by a swappable alias.</p>
+    <p>Beyond calling tools one at a time, rvmc has its own <strong>analyst agent</strong> &mdash; a bounded revival loop
+    (read the autopsy report, boot the era machine, launch the work, verify it runs, snapshot a known-good state) that is
+    itself exposed as a tool, so the chat or your own agent can hand it a whole job. Under the hood the AI stack is
+    <em>pydantic-ai</em> over the LiteLLM gateway; it drives on request and never resets a machine on its own.</p>
+    <Fig
+      n={4}
+      src="agent-in-guest.png"
+      shot
+      alt="rvmc's in-guest agent present on a Mac OS 9 system — the assistant can act from inside even a 2001-era machine, over a channel the artwork can never reach."
+    >
+      rvmc&rsquo;s in-guest agent present on a Mac&nbsp;OS&nbsp;9 system &mdash; the assistant can act from
+      inside even a 2001-era machine, over a channel the artwork can never reach.
+    </Fig></div>
+
+    <div class="step"><div class="head"><span class="no"></span><h3>Snapshot before you experiment</h3></div>
+    <p>Take a snapshot &mdash; a frozen, restorable copy of the machine&rsquo;s exact state &mdash; before trying anything
+    risky. Reverting is always a deliberate act &mdash; nothing resets on its own.
+    Your workspace files are versioned separately with git (the standard version-control system), so code and machine
+    state are independent axes.</p></div>
+
+    <div class="step"><div class="head"><span class="no"></span><h3>Author the conservation plugin &mdash; the deliverable</h3></div>
+    <p>The output is not a fragile one-off VM but a small, self-describing <strong>plugin</strong> that records <em>how</em>
+    to revive and preserve the work: the base to clone, the steps to run, the dependencies to mediate. A real example
+    ships in the project: a plugin that brings a 1990s VRML world back to life in Internet&nbsp;Explorer&nbsp;6. The
+    plugin is what you hand on, archive, or promote toward exhibition.</p></div>
+  </div>
+</Chapter>

@@ -1,0 +1,112 @@
+---
+// Chapter 5 — for builders; ported from build_exhibition.py (slug
+// "architecture") incl. ARCH_SVG; glosses added: REST API, kiosk display.
+import Chapter from '../components/Chapter.astro';
+---
+
+<Chapter slug="architecture">
+  <div class="note">
+    <span class="lbl">For implementers</span> This chapter is for people setting up or extending evmctl
+    &mdash; conservators can happily skip it. Everything above describes what the system <em>does</em>; here
+    is how it is put together.
+  </div>
+  <p class="lead-cap">
+    At heart evmctl separates the <strong>host</strong> &mdash; the real computer, which orchestrates,
+    snapshots, and recovers &mdash; from the <strong>guest</strong> &mdash; the artwork&rsquo;s virtual
+    machine, the conservation object that is never modified after setup. The two talk over a simple HTTP
+    heartbeat and the QEMU guest agent.
+  </p>
+  <figure class="fig layerfig">
+    <svg
+      viewBox="0 0 760 360"
+      role="img"
+      aria-label="evmctl architecture: a host controller and kiosk display on the physical host, driving a QEMU/KVM virtual machine that runs the guest OS, a guest agent, monitoring scripts, and the artwork"
+    >
+      <defs>
+        <marker id="aha" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+          <path class="ld-arrowhead" d="M0,0 L7,3 L0,6 Z"></path>
+        </marker>
+      </defs>
+      <rect class="ld-host" x="8" y="8" width="744" height="344" rx="10"></rect>
+      <text class="ld-grouptitle" x="736" y="30" text-anchor="end">Physical host (Linux) &middot; libvirt + QEMU/KVM</text>
+      <rect class="ld-ctrl" x="40" y="56" width="320" height="74" rx="7"></rect>
+      <text class="ld-ctrl-t" x="200" y="86" text-anchor="middle">Host controller (FastAPI)</text>
+      <text class="ld-label" x="200" y="106" text-anchor="middle">VM lifecycle &middot; snapshots &middot; monitor &middot; REST /api/v1 &middot; plugins</text>
+      <rect class="ld-ctrl" x="392" y="56" width="320" height="74" rx="7"></rect>
+      <text class="ld-ctrl-t" x="552" y="86" text-anchor="middle">Kiosk display</text>
+      <text class="ld-label" x="552" y="106" text-anchor="middle">Openbox + virt-viewer --kiosk &middot; autostart</text>
+      <rect class="ld-group1" x="40" y="162" width="672" height="172" rx="8"></rect>
+      <text class="ld-grouptitle" x="56" y="184">Virtual machine (QEMU/KVM) &mdash; the conservation object</text>
+      <rect class="ld-immutable" x="64" y="200" width="310" height="46" rx="6"></rect>
+      <text class="ld-immutable-t" x="219" y="228" text-anchor="middle">Guest OS (Windows&#160;XP, Mac&#160;OS&#160;9, &hellip;)</text>
+      <rect class="ld-ctrl" x="64" y="262" width="310" height="46" rx="6"></rect>
+      <text class="ld-ctrl-t" x="219" y="290" text-anchor="middle">QEMU guest agent (guest-ping)</text>
+      <rect class="ld-immutable" x="390" y="200" width="298" height="46" rx="6"></rect>
+      <text class="ld-immutable-t" x="539" y="228" text-anchor="middle">Monitoring scripts (AutoIT / AppleScript)</text>
+      <rect class="ld-immutable" x="390" y="262" width="298" height="46" rx="6"></rect>
+      <text class="ld-immutable-t" x="539" y="290" text-anchor="middle">Artwork &middot; heartbeat every ~1&#8201;s</text>
+      <path class="ld-arrow" d="M200,130 L200,162" marker-end="url(#aha)"></path>
+      <path class="ld-arrow" d="M150,162 L150,130" marker-end="url(#aha)"></path>
+      <text class="ld-label" x="232" y="150">HTTP heartbeat + QEMU guest agent</text>
+    </svg>
+    <figcaption>
+      <span class="num">Figure 1.</span> The two sides of evmctl. A host controller (FastAPI) owns the
+      VM&rsquo;s lifecycle, snapshots, and a plugin-extensible REST API; a kiosk display shows the guest
+      full-screen. Inside the VM, a guest agent and small monitoring scripts prove the artwork is alive and
+      signal trouble &mdash; everything the host needs to keep it running.
+    </figcaption>
+  </figure>
+  <h2>Host controller</h2>
+  <p>
+    A Python service (FastAPI) owns the VM&rsquo;s lifecycle &mdash; start, stop, restart &mdash; together
+    with snapshot creation and revert, heartbeat tracking, and a REST API (a web interface other programs
+    can call) under <code>/api/v1/</code> for control and management. For presentation it runs the guest
+    full-screen through Openbox and <code>virt-viewer --kiosk</code> &mdash; a minimal desktop that shows
+    nothing but the artwork &mdash; launched automatically on boot so the installation comes up unattended.
+  </p>
+  <h2>Inside the guest</h2>
+  <p>
+    Every guest carries a <strong>QEMU guest agent</strong> (for liveness checks at the level of the
+    hypervisor &mdash; the virtualization software itself &mdash; independent of the network) and small <strong>monitoring scripts</strong> &mdash; AutoIT on Windows,
+    AppleScript on Mac &mdash; that send the heartbeat, watch for idle, and verify
+    the critical application is running. The artwork itself is never altered.
+  </p>
+  <h2>A plugin system for each artwork</h2>
+  <p>Artwork-specific logic lives in <strong>plugins</strong> that hook into the core rather than forking it:</p>
+  <div class="deflist">
+    <div class="row">
+      <dt>Signal handlers</dt>
+      <dd>React to events from guest scripts (<code is:raw>/api/v1/signal/{event}</code>) &mdash; a reset button, a crash, an idle timeout.</dd>
+    </div>
+    <div class="row">
+      <dt>Poll providers</dt>
+      <dd>Expose state for guest scripts to poll (<code is:raw>/api/v1/poll/{resource}</code>).</dd>
+    </div>
+    <div class="row">
+      <dt>State &amp; events</dt>
+      <dd>Contribute to the aggregated <code>/api/v1/state</code> endpoint and push live updates over Server-Sent Events.</dd>
+    </div>
+    <div class="row">
+      <dt>Lifecycle hooks</dt>
+      <dd>Pre/post-restart and startup/shutdown hooks, plus the option to serve artwork-specific web content.</dd>
+    </div>
+  </div>
+  <p>
+    Plugins auto-load from a directory, so a new work is an addition, not a rewrite. The research controller
+    was factored onto a shared core, <code>vmctl-core</code>, with a common plugin spec, and evmctl runs on
+    that same core &mdash; its VM backend and its plugin runtime &mdash; so a plugin authored in the
+    workbench runs unchanged in the exhibition runner.
+  </p>
+  <p>
+    The hand-off between the two is built as well. The workbench <em>promotes</em> a finished work as a
+    checksum-signed bundle; a catalogue next to the workbench bakes it into one self-contained disk image
+    for download; that file is carried to the gallery machine by hand (copied over the network or on a
+    USB stick); and <code>evmctl-import</code> verifies every file, defines the VM, creates the
+    <code>ready</code> snapshot the runner reverts to, and installs the work&rsquo;s plugin and
+    configuration.
+  </p>
+  <p>
+    That is the whole of it: a host that keeps a verified machine alive, a guest that proves it, and plugins
+    that adapt the two to each work. The last chapter is where to get it.
+  </p>
+</Chapter>

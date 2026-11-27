@@ -1,0 +1,42 @@
+---
+import Chapter from '../layouts/Chapter.astro';
+import Fig from '../components/Fig.astro';
+---
+
+<Chapter slug="eden-garden">
+  <p class="lead-cap">In 2025 the exhibition <em>Choose Your Filter! Browser Art since the Beginnings of the World Wide
+  Web</em> opened at ZKM&nbsp;|&nbsp;Center for Art and Media Karlsruhe. It needed twenty-four browser-based artworks
+  spanning 1996&ndash;2025 to run daily for more than six months. Eight of them, from the late 1990s and early 2000s,
+  depended on software ecosystems that no longer exist.</p>
+  <h2>One work that needed everything rebuilt</h2>
+  <p>The hardest was <em>Eden.Garden</em> (2001) by Entropy8Zuper! &mdash; a browser-based 3D environment that reads
+  HTML pages as input for three-dimensional worlds. It required <strong>Pulse3D</strong> (a discontinued plugin),
+  Internet&nbsp;Explorer, a server-side Perl script that no longer existed, and websites as they looked around 2001.
+  Reviving it meant finding the abandoned plugin, reverse-engineering the dead server&rsquo;s behaviour, and mirroring
+  every external dependency locally &mdash; until the work believed it was talking to the historical internet while
+  every request was served from controlled, offline storage. The rebuilt environment ran as a <strong>virtual
+  machine</strong>: a complete computer &mdash; the old operating system, browser, and plugin together &mdash; running
+  as software inside a modern one.</p>
+  <Fig
+    n={1}
+    src="eden-in-xp.png"
+    alt="Eden.Garden (2001) running again inside Windows XP with Internet Explorer and the Pulse3D plugin — the restored work as exhibited."
+  >
+    <em>Eden.Garden</em> (2001) running again inside Windows&nbsp;XP with Internet&nbsp;Explorer and the
+    Pulse3D plugin &mdash; the restored work as exhibited.
+  </Fig>
+  <h2>An installation that had to heal itself</h2>
+  <p>Making the work run once was not enough; it had to survive months of daily public use &mdash; crashes, frozen
+  operating systems, visitors leaving it in odd states. The solution was to capture a tested
+  <strong>&ldquo;ready&rdquo; snapshot</strong> of the whole machine &mdash; a frozen copy of its exact working state
+  that can be restored at any time &mdash; and, whenever anything went wrong, revert to it
+  within seconds. Small scripts inside the machine sent a <em>heartbeat</em>, a regular I&rsquo;m-alive signal; when it
+  stopped, the host reverted. No diagnosis, no repair &mdash; just a return to a known-good state.</p>
+  <div class="note"><span class="lbl">Term</span><strong><abbr title="Exhibition VM Controller">evmctl</abbr> &mdash; the Exhibition VM Controller.</strong>
+  The framework built for <em>Eden.Garden</em> and then reused, without fundamental changes, for all eight historical
+  works across twelve computers. It boots straight into the artwork, full-screen, and silently resets it on any error.
+  Released open-source under the MIT licence.</div>
+  <p>This is the system that proves the artwork can <em>run</em>. It is also, deliberately, the wrong tool for
+  <em>understanding</em> a work &mdash; which is where the research workbench comes in. First, the idea that makes both
+  possible: a single architectural separation.</p>
+</Chapter>

@@ -1,0 +1,82 @@
+---
+import '@vmctl/theme/styles/base.css';
+import '../styles/research.css';
+import Fonts from '@vmctl/theme/components/Fonts.astro';
+import Masthead from '@vmctl/theme/components/Masthead.astro';
+import Footer from '@vmctl/theme/components/Footer.astro';
+import { APP, HUB, EXHIBITION, AUTOPSY, DOCS, REPO_RVMC } from '../chapters';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+
+// Research mark: the browser window (indigo #3b4fa0 — per-subdomain accent scheme:
+// hub blue, autopsy teal, research indigo, exhibition green, docs amber).
+const LOGO =
+  '<svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+  '<rect x="3" y="6" width="26" height="20" rx="3"/>' +
+  '<line x1="3" y1="12" x2="29" y2="12"/>' +
+  '<circle cx="7" cy="9" r="1.1" fill="currentColor" stroke="none"/>' +
+  '<circle cx="11" cy="9" r="1.1" fill="currentColor" stroke="none"/>' +
+  '<circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none"/></svg>';
+
+const FAVICON =
+  "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'" +
+  "%20fill='none'%20stroke='%233b4fa0'%20stroke-width='2'%3E" +
+  "%3Crect%20x='3'%20y='6'%20width='26'%20height='20'%20rx='3'/%3E" +
+  "%3Cline%20x1='3'%20y1='12'%20x2='29'%20y2='12'/%3E" +
+  "%3Ccircle%20cx='7'%20cy='9'%20r='1.4'%20fill='%233b4fa0'%20stroke='none'/%3E" +
+  "%3Ccircle%20cx='11'%20cy='9'%20r='1.4'%20fill='%233b4fa0'%20stroke='none'/%3E" +
+  "%3Ccircle%20cx='15'%20cy='9'%20r='1.4'%20fill='%233b4fa0'%20stroke='none'/%3E%3C/svg%3E";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <Fonts />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="author" content="Marc Schütze" />
+    <link rel="icon" type="image/svg+xml" href={FAVICON} />
+    <style>
+      :root { --accent: #3b4fa0; --accent-hover: #2e3e82; --accent-soft: #eaedf8; }
+      @media (prefers-color-scheme: dark) {
+        :root { --accent: #97a7ea; --accent-hover: #b3c0f2; --accent-soft: #171d33; }
+      }
+    </style>
+  </head>
+  <body>
+    <Masthead brand="rvmc" sub="Research VM Controller" logoHtml={LOGO}>
+      <a href="/">Overview</a>
+      <a href="/papers/">Papers</a>
+      <a href={AUTOPSY}>Autopsy</a>
+      <a href={EXHIBITION}>Exhibition</a>
+      <a href={DOCS}>Docs</a>
+      <a href={`${HUB}/contribute/`}>Get involved</a>
+      <a class="signin" href={APP}>Open the workbench &rarr;</a>
+    </Masthead>
+    <slot />
+    <Footer>
+      <Fragment slot="links">
+        <a href={HUB}>vmctl.org</a><a href={`${HUB}/contribute/`}>Get involved</a>
+        <a href={DOCS}>Docs</a><a href="/whitepaper.pdf">Whitepaper</a>
+        <a href="/papers/">Cite</a><a href={REPO_RVMC}>Source</a>
+        <a href={APP}>Workbench</a>
+      </Fragment>
+      <Fragment slot="legal">
+        <a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a>
+      </Fragment>
+      <Fragment slot="copy">
+        &copy; 2026 <a href="https://zkm.de">ZKM&#160;|&#160;Zentrum für Kunst und Medien Karlsruhe</a>.
+        rvmc is a <strong>ZKM open-source project</strong> (MIT), developed by Marc Schütze and built
+        on ZKM&rsquo;s exhibition-vm-controller.
+      </Fragment>
+    </Footer>
+  </body>
+</html>

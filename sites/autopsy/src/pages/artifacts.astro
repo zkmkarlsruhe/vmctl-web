@@ -1,0 +1,93 @@
+---
+import Chapter from '../layouts/Chapter.astro';
+---
+
+<Chapter
+  num={1}
+  title="What you get back"
+  description="A run hands you three things you can act on — a per-work knowledge base, a runbook, and a suggested machine and toolkit — and, from the same evidence, three audience-specific views: a dependency manifest for the conservator, an asset catalogue for the researcher, and 'the artist's hand' for the art historian. All of it is a proposal, flagged where it is unsure, never silently applied to the work."
+>
+  <h1 class="title">What you get back</h1>
+  <p class="standfirst">A run hands you three things you can act on &mdash; a per-work knowledge
+  base, a runbook, and a suggested machine and toolkit &mdash; and, from the same evidence, three
+  audience-specific views: a dependency manifest for the conservator, an asset catalogue for the
+  researcher, and &lsquo;the artist&rsquo;s hand&rsquo; for the art historian. This is a tool for art
+  historians as much as engineers. All of it is a proposal, flagged where it is unsure, never
+  silently applied to the work.</p>
+
+  <p class="lead-cap">You have been handed an unknown born-digital work &mdash; a zip, a disc image
+  (a single file holding the complete contents of a CD or hard disk), a loose folder &mdash; and the
+  questions of your first days are always the same: <em>what is this, which file starts it, what
+  software did it need, and what kind of machine would run it again?</em>
+  <strong>artwork-autopsy</strong> reads the work end to end and answers those questions <em>on
+  paper</em>. It decides nothing irreversible and touches the work at no point. What it produces is
+  a single report that fans out into three things you can pick up and use.</p>
+
+  <div class="deflist">
+    <div class="row"><dt>1&ensp;A per-work knowledge base</dt><dd>Everything the analysis learned
+    about <em>this</em> work, written up as readable notes plus a structured inventory. It is the
+    dossier you wish came with the files &mdash; and the research workbench&rsquo;s assistant can
+    read it directly, so the help you get there already knows what was found.</dd></div>
+    <div class="row"><dt>2&ensp;A runbook</dt><dd>Step-by-step instructions for bringing the work up
+    &mdash; the machine, the software inside it, the network it expects &mdash; in the right order.
+    Wherever the analysis could not be certain (code it could not read through, a server that no
+    longer answers, a quiet failure it suspects but cannot confirm) the step carries a plain
+    <strong>FLAG</strong>: <em>check this by hand when you run it</em>.</dd></div>
+    <div class="row"><dt>3&ensp;A suggested machine &amp; toolkit</dt><dd>A period base machine to
+    start from &mdash; a computer of the right era, re-created in software &mdash; and the tools
+    worth pointing at the work: the opening configuration for a session at the bench, so you are not
+    guessing the era from a cold start.</dd></div>
+  </div>
+
+  <figure class="fig">
+    <div class="frame">
+      <img
+        src="/figures/autopsy-report-verdict.png"
+        alt="A real analysis report scrolled to its verdict: the work's identity — a Flash web page launched from index.html reaching hundreds of network endpoints — followed by what it does, how it behaves, and what it needs to run, each claim backed by file paths and endpoints."
+        width="1200"
+        height="750"
+        loading="lazy"
+      />
+    </div>
+    <figcaption><span class="num">Figure 1.</span> The report is a plain web page &mdash; readable
+    without any special software, now or in twenty years.</figcaption>
+  </figure>
+
+  <h2>Three views on the same evidence</h2>
+  <p>The report, runbook, and suggestions above are what the workbench acts on. But the same
+  evidence also serves people who will never boot a virtual machine (a period computer re-created in
+  software), so the analysis composes <strong>three audience-specific views</strong> &mdash; because
+  this is a tool for art historians as much as engineers:</p>
+
+  <div class="deflist">
+    <div class="row"><dt>Dependency manifest</dt><dd><em>For the conservator.</em> Exactly what must
+    be provided to stand the work back up &mdash; the player software it needs, the versions, the
+    peripherals, the dead servers to serve back &mdash; distilled into a checklist you can work
+    down.</dd></div>
+    <div class="row"><dt>Asset catalogue</dt><dd><em>For the researcher.</em> What the work is
+    actually <em>made of</em> &mdash; every image, sound, video clip and script the bytes gave up,
+    itemised so the material of the piece is legible without opening it in a period tool.</dd></div>
+    <div class="row"><dt>The artist&rsquo;s hand</dt><dd><em>For the art historian.</em> The
+    artist&rsquo;s own words, harvested from the source and the recovered code &mdash; code
+    comments, authorship and copyright lines, contact URLs, the voice inside the work. The pass
+    <em>extracts</em> the words; the historian <em>reads</em> them &mdash; mechanical and
+    interpretive in equal measure.</dd></div>
+  </div>
+
+  <h2>A proposal, never a verdict</h2>
+  <p>Nothing here is presented as fact. Every line is a fallible, labelled suggestion for a person
+  to accept, adjust, or throw out. Two rules sit underneath all of it &mdash; the same rules
+  everyone who actually keeps old interactive media alive works by (the Internet Archive, Rhizome,
+  the demoscene, abandonware):</p>
+  <ul>
+    <li><strong>Never destroy the original.</strong> The raw bundle is kept untouched; everything
+    produced is a derived working copy, never an edit to the work itself.</li>
+    <li><strong>Label what we guessed.</strong> Every automated finding is marked as a proposal, so
+    you always know what was read from the bytes and what was inferred.</li>
+  </ul>
+
+  <div class="note"><span class="lbl">Access-first, and honest about it</span> The stance is
+  <strong>re-exhibition, not reverent preservation</strong>: get the work running and showable
+  again, with the guesswork visible &mdash; rather than freeze a folder of files that no longer
+  runs.</div>
+</Chapter>

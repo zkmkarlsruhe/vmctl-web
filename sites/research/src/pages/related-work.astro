@@ -1,0 +1,44 @@
+---
+import Chapter from '../layouts/Chapter.astro';
+---
+
+<Chapter slug="related-work">
+  <p class="lead-cap">Keeping software-based art alive is not a new field, and vmctl is not a replacement for any of it. A
+  generation of conservators, archivists, and engineers has built the tools and the thinking this stands on. It is worth
+  being precise about what they already solved &mdash; and about the single thing that is still done by hand.</p>
+  <h2>Running a chosen environment is solved</h2>
+  <p><strong>Emulation-as-a-Service</strong> (EaaS&nbsp;/&nbsp;EaaSI; Klaus&nbsp;Rechert and colleagues at Freiburg and
+  Yale, with the <a href="https://www.softwarepreservationnetwork.org/eaasi/">Software Preservation Network</a>) lets a
+  conservator run a legacy environment inside a browser and share those environments across institutions.
+  <strong>Olive</strong>&nbsp;/&nbsp;VMNetX at Carnegie Mellon streams whole encapsulated virtual machines on a click; the
+  Internet Archive and <em>oldweb.today</em> run period systems in the browser. These give you <em>access</em> to an
+  environment &mdash; once a human already knows which one a work needs.</p>
+  <h2>Reviving the networked web is well charted</h2>
+  <p><strong>Rhizome</strong> &mdash; through Webrecorder and Conifer, and oldweb.today (Dragan&nbsp;Espenschied,
+  Ilya&nbsp;Kreymer) &mdash; pioneered &ldquo;symmetric&rdquo; web archiving and the revival of the dead servers a
+  net-artwork still tries to talk to. That is the closest existing work to the network side of the exhibition controller,
+  and it is mature practice.</p>
+  <h2>The conservation thinking is deep</h2>
+  <p>The <strong>Variable Media Network</strong> (Guggenheim; Jon&nbsp;Ippolito) reframed media art as <em>behaviour</em>
+  rather than object. Tate&rsquo;s software-based art programme (<strong>Patricia&nbsp;Falc&atilde;o, Tom&nbsp;Ensom</strong>)
+  formalised significant properties, dependency, and the maintain&ndash;migrate&ndash;emulate decision. Strikingly, that
+  literature already names the exact task this workbench is built around &mdash; the <em>&ldquo;derivation of a recipe for
+  reconstructing a suitable technical environment&rdquo;</em> for a work&rsquo;s execution &mdash; but describes it as a
+  <strong>manual, &ldquo;laborious and highly specialised&rdquo;</strong> activity, done by hand, one work at a time.</p>
+  <h2>What is <em>not</em> solved &mdash; and what vmctl adds</h2>
+  <p>Every tool above still needs a human to already know how to run the work. Emulation-as-a-Service matches a
+  <em>known</em> file format to a <em>pre-built</em> environment from a curated library; its own authors wrote, plainly,
+  that they &ldquo;don&rsquo;t yet have Artificial Intelligence algorithms&hellip; we are currently manually
+  pre-configuring.&rdquo; Format-identification tools (DROID, Siegfried, JHOVE) stop at telling you <em>what</em> a file is,
+  never how to run it. Nobody automates the upstream question: hand a system an <strong>unknown</strong> work and have it
+  propose how to bring it back.</p>
+  <p>That upstream triage &mdash; a conservator&rsquo;s first and hardest days &mdash; is exactly what the
+  <a href="https://autopsy.vmctl.org">analysis module</a> automates, and this workbench is where a human then verifies the
+  proposal and turns it into a conservation recipe. vmctl <strong>complements</strong> Emulation-as-a-Service and Rhizome;
+  it does not compete with them &mdash; it feeds them.</p>
+  <div class="note"><span class="lbl">What we are not claiming</span> Not that we invented emulation for conservation, web
+  archiving, or the conservation theory &mdash; those are the shoulders this stands on. The new part is the
+  <strong>combination</strong>: automated triage of an unknown work into a how-to-run proposal, an AI-assisted research
+  bench to verify it, and a self-healing exhibition layer &mdash; as one pipeline, where the field has had only manual
+  practice and tools for the steps on either side.</div>
+</Chapter>

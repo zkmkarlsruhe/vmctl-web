@@ -1,0 +1,78 @@
+# vmctl-web — build-check the Astro workspace, build the family nginx image (kaniko,
+# datever), then pin it into MuTech/fleet/gitops/vmctl.docker/vmctl-web. Portainer git-polls
+# that repo (+ webhook) and redeploys on the pin commit. hub/research/exhibition/autopsy —
+# docs stays its own pipeline (vmctl-docs). Mirrors apps/startpage.
+variables:
+  IMAGE: $CI_REGISTRY/mutech/vmctl-web
+  GITOPS_REPO: git.zkm.de/MuTech/fleet/gitops/vmctl.docker/vmctl-web.git
+
+stages:
+  - check
+  - build
+  - deploy
+
+check:build:
+  stage: check
+  image: $CI_REGISTRY/dockerhub-cache/library/node:24-slim
+  script:
+    - npm ci
+    - npm run build          # builds all sites/* workspaces -> dist/{hub,research,exhibition,autopsy}
+    - test -f dist/hub/index.html && test -f dist/autopsy/index.html
+    - test -f dist/research/index.html && test -f dist/exhibition/index.html
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+build:image:
+  stage: build
+  image:
+    name: $CI_REGISTRY/mutech/kaniko-executor:debug
+    entrypoint: [""]
+  before_script:
+    - export CALVER="$(date +%Y.%m.%d).$CI_PIPELINE_IID"
+    - echo "CALVER=$CALVER" > build.env
+    - mkdir -p /kaniko/.docker
+    - |
+      cat > /kaniko/.docker/config.json <<EOF
+      {"auths":{"$CI_REGISTRY":{"auth":"$(printf '%s:%s' "$CI_REGISTRY_USER" "$CI_REGISTRY_TOKEN" | base64 -w0)"}}}
+      EOF
+  script:
+    - >
+      /kaniko/executor
+      --context $CI_PROJECT_DIR
+      --dockerfile $CI_PROJECT_DIR/Dockerfile
+      $( [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ] && echo --destination $IMAGE:$CALVER )
+      --destination $IMAGE:$CI_COMMIT_SHORT_SHA
+  artifacts:
+    reports:
+      dotenv: build.env
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# After a default-branch build, run Renovate for the deploy repo(s) only. Renovate
+# bumps the datever pin in gitops (automerge), Portainer deploys. The build never
+# writes into a deploy repo itself.
+trigger:renovate:
+  stage: .post
+  trigger:
+    project: MuTech/infra/utilities/renovate-bot
+    branch: main
+  variables:
+    RENOVATE_REPOSITORIES: "MuTech/fleet/gitops/vmctl.docker/vmctl-web"
+    RENOVATE_AUTODISCOVER: "false"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# Size gate: file/function/class limits; existing violations are frozen in .size-limits.json
+# and may only shrink. Rules: https://docs.vmctl.org/contributing/engineering/
+size-gate:
+  stage: check
+  image: $CI_REGISTRY/dockerhub-cache/library/python:3.14
+  needs: []
+  script:
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - python3 scripts/check_sizes.py
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"

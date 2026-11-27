@@ -1,0 +1,195 @@
+---
+import Chapter from '../layouts/Chapter.astro';
+---
+
+<Chapter
+  num={2}
+  title="How it reads a work"
+  description="It works the way a careful conservator would — first pin down the hard facts with mechanical, repeatable tools and translate the work's compiled code back into something readable, then hand that evidence to a single AI analyst that reads it, maps the crucial parts, and judges every network address the work reaches for. Extraction is mechanical; the judgement is the model's — and it cites its evidence and flags what it cannot resolve."
+>
+  <h1 class="title">How it reads a work</h1>
+  <p class="standfirst">It works the way a careful conservator would &mdash; first pin down the hard
+  facts with mechanical, repeatable tools and translate the work&rsquo;s compiled code back into
+  something readable, then hand that evidence to a single AI analyst that reads it, maps the crucial
+  parts, and judges every network address the work reaches for. Extraction is mechanical; the
+  judgement is the model&rsquo;s &mdash; and it cites its evidence and flags what it cannot
+  resolve.</p>
+
+  <p class="lead-cap">Reading an unfamiliar work is not one big leap of judgement. First you
+  establish what is actually <em>there</em> &mdash; unpack it, identify every file format, recover
+  the code in readable form &mdash; and only then do you reason about what it means. artwork-autopsy
+  runs in exactly that order: <strong>deterministic</strong> tools &mdash; fixed, mechanical steps
+  that give the same answer every time, with no AI involved &mdash; do the extracting, and a single
+  <em>analyst</em> &mdash; an AI model given tools and time to work through the evidence step by
+  step &mdash; does the judging, over what they laid out.</p>
+
+  <figure class="fig layerfig">
+    <svg viewBox="0 0 800 380" role="img" aria-label="The analysis pipeline: deterministic intake, static core and per-runtime deep-readers feed one AI analyst session, then a narration, emitting three artifacts handed to rvmc">
+      <defs><marker id="ahl" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path class="ld-arrowhead" d="M0,0 L7,3 L0,6 Z"/></marker></defs>
+      <text class="ld-label" x="400" y="20" text-anchor="middle">mechanical tools extract &mdash; then one AI analyst reads &amp; judges what they laid out</text>
+      <rect class="ld-ctrl" x="15" y="40" width="128" height="54" rx="7"/><text class="ld-ctrl-t" x="79" y="63" text-anchor="middle">Intake</text><text class="ld-label" x="79" y="80" text-anchor="middle">unpack &middot; identify</text>
+      <rect class="ld-ctrl" x="176" y="40" width="128" height="54" rx="7"/><text class="ld-ctrl-t" x="240" y="63" text-anchor="middle">Static core</text><text class="ld-label" x="240" y="80" text-anchor="middle">build run-graph</text>
+      <rect class="ld-ctrl" x="337" y="40" width="128" height="54" rx="7"/><text class="ld-ctrl-t" x="401" y="63" text-anchor="middle">Deep-readers</text><text class="ld-label" x="401" y="80" text-anchor="middle">decompile per runtime</text>
+      <rect class="ld-immutable" x="498" y="40" width="128" height="54" rx="7"/><text class="ld-immutable-t" x="562" y="63" text-anchor="middle">Analyst</text><text class="ld-immutable-t" x="562" y="80" text-anchor="middle" font-weight="400" font-size="12">AI &middot; one session</text>
+      <rect class="ld-immutable" x="659" y="40" width="128" height="54" rx="7"/><text class="ld-immutable-t" x="723" y="63" text-anchor="middle">Narrate</text><text class="ld-immutable-t" x="723" y="80" text-anchor="middle" font-weight="400" font-size="12">conservator write-up</text>
+      <path class="ld-arrow" d="M143,67 L176,67" marker-end="url(#ahl)"/>
+      <path class="ld-arrow" d="M304,67 L337,67" marker-end="url(#ahl)"/>
+      <path class="ld-arrow" d="M465,67 L498,67" marker-end="url(#ahl)"/>
+      <path class="ld-arrow" d="M626,67 L659,67" marker-end="url(#ahl)"/>
+      <text class="ld-label" x="400" y="112" text-anchor="middle">early on, a preflight pause asks the researcher: is this the artwork, or its installer too?</text>
+      <path class="ld-arrow" d="M723,94 L723,150" marker-end="url(#ahl)"/>
+      <rect class="ld-ctrl" x="638" y="150" width="150" height="42" rx="7"/><text class="ld-ctrl-t" x="713" y="176" text-anchor="middle">Synthesis</text>
+      <path class="ld-arrow" d="M713,192 L713,216 L170,216 L170,244" marker-end="url(#ahl)"/>
+      <path class="ld-arrow" d="M713,216 L400,216 L400,244" marker-end="url(#ahl)"/>
+      <path class="ld-arrow" d="M713,216 L630,216 L630,244" marker-end="url(#ahl)"/>
+      <rect class="ld-group1" x="70" y="244" width="200" height="46" rx="7"/><text class="ld-ctrl-t" x="170" y="266" text-anchor="middle">1 Per-work KB</text><text class="ld-label" x="170" y="282" text-anchor="middle">structured findings</text>
+      <rect class="ld-group1" x="300" y="244" width="200" height="46" rx="7"/><text class="ld-ctrl-t" x="400" y="266" text-anchor="middle">2 Runbook</text><text class="ld-label" x="400" y="282" text-anchor="middle">host &rarr; guest &rarr; network</text>
+      <rect class="ld-group1" x="530" y="244" width="200" height="46" rx="7"/><text class="ld-ctrl-t" x="630" y="266" text-anchor="middle">3 Suggestions</text><text class="ld-label" x="630" y="282" text-anchor="middle">base-VM + tool set</text>
+      <path class="ld-arrow" d="M400,290 L400,318" marker-end="url(#ahl)"/>
+      <text class="ld-label" x="400" y="340" text-anchor="middle">&rarr; handed to rvmc, where a human (AI-assisted) builds the environment and runs the work</text>
+    </svg>
+    <figcaption><span class="num">Figure 1.</span> The pipeline. Mechanical tools do the extracting
+    &mdash; unpack, identify, build the run-graph, decompile each runtime &mdash; then a single AI
+    <em>analyst</em> reads that evidence, maps the crucial parts and judges every network endpoint.
+    The output is a proposal in three documents, never an auto-applied change.</figcaption>
+  </figure>
+  <div class="legend"><span class="li"><span class="sw l2"></span> Deterministic &mdash; extract, no model</span>
+  <span class="li"><span class="sw l1"></span> AI &mdash; the analyst reads &amp; judges</span>
+  <span class="li"><span class="sw" style="background:var(--accent-soft)"></span> Artifact &mdash; proposal, human-reviewed</span></div>
+
+  <h2>The stages</h2>
+  <ul>
+    <li><strong>What the conservator already knows comes first.</strong> Anything you supply about
+    the work &mdash; the runtime you believe it uses (the player software it needs, like Flash
+    Player or Macromedia Director), the intended operating system, the year, the peripherals, how it
+    was meant to behave &mdash; is seeded as <em>top-authority</em> evidence before a single byte is
+    parsed. Everything the tools go on to find is weighed against what a human already
+    established.</li>
+    <li><strong>Intake.</strong> The bundle is unpacked into an untouched working copy &mdash;
+    nested archives, installers and disc images unpacked all the way down &mdash; the file tree laid
+    out, and every format identified from its <em>bytes</em>: a recognisable signature inside the
+    file itself, not a file extension taken on trust.</li>
+    <li><strong>Preflight &mdash; a pause for a person.</strong> Before the expensive read, a quick
+    check asks whether the upload is really just the artwork, or whether it also carries a
+    <em>runtime installer</em> &mdash; the setup program for the player software rather than the
+    piece itself. It never rejects &mdash; an installer can legitimately <em>be</em> the artwork
+    &mdash; it only flags the signal and puts the question to the researcher, who knows which it
+    is.</li>
+    <li><strong>Static core &mdash; deterministic, no model.</strong> It parses each file with the
+    conservation field&rsquo;s own standard tools &mdash; <strong>PRONOM / Siegfried</strong> for
+    format identity, <strong>magika</strong> (machine-learned content-type identification) as a
+    second opinion, <strong>lief</strong> for reading program binaries, <strong>JHOVE</strong> for
+    validity, <strong>Apache&nbsp;Tika</strong> for metadata &mdash; then builds a
+    <strong>run-graph</strong>: a map of the work&rsquo;s moving parts, recording what starts it,
+    what loads and reads what, and what talks to the network. This is the map the analyst will
+    navigate.</li>
+    <li><strong>Orient &mdash; where does it start, and what here is the work?</strong> A work often
+    carries its <em>whole</em> runtime beside itself &mdash; a Mac Java installation of some two and
+    a half thousand files, a bundled Director/Shockwave player, a <code>node_modules</code> tree, a
+    Python <code>site-packages</code>. Mapped file by file, that buries the artwork in thousands of
+    nodes and can mistake the runtime&rsquo;s own files for the entry point. So before the deep
+    read, the deterministic pass looks for the <strong>entry point</strong> itself &mdash; an
+    autorun file, a single program, a declared start file &mdash; and draws a compact
+    <em>portrait</em> of the bundle: the file tree plus what the program headers already gave up.
+    Where that settles it, no AI is involved. Only when several programs could be the start, an
+    <strong>LLM judge</strong> reads the portrait and proposes which file is the entry point and
+    which parts are the <em>artwork</em> versus off-the-shelf software it merely ships with; it
+    never overrides an entry point the deterministic pass already found. Only then are the unambiguous bundled runtimes each collapsed to a single opaque
+    node &mdash; <strong>in the analysis map only</strong>; nothing is deleted, the runtime still
+    ships into the machine &mdash; and the judged work files and entry point always survive the
+    collapse, so a work&rsquo;s launcher never vanishes with its engine. When the judge is
+    genuinely unsure, or no AI model is connected, the open choice surfaces as a question to the
+    researcher rather than a silent guess.</li>
+    <li><strong>Deep-readers &mdash; one per runtime.</strong> For each runtime the work actually
+    uses, an expert reader <em>decompiles</em> it &mdash; translates the compiled, machine-only code
+    back into something a person can read: Lingo scripts for Director, sources for Java or .NET,
+    disassembly for a native binary &mdash; and persists that evidence for the analyst. The reading
+    queue keeps draining until a pass turns up nothing new, so files discovered late &mdash; an
+    archive inside an archive, a movie carved out of a program &mdash; still get read.</li>
+    <li><strong>The analyst &mdash; an AI session that runs to completion.</strong> A dedicated
+    tool-using agent &mdash; its own model, not the fast classifier the earlier stages use &mdash;
+    navigates the recovered evidence like a conservator with the sources open. It does not one-shot
+    a summary: it walks the run-graph as a <strong>cartographer</strong>, laying a grounded flow
+    over the skeleton so every conclusion stays tied to the extracted evidence. It maps the crucial
+    parts, <strong>cites each claim to a file and line</strong>, judges every network endpoint,
+    flags what it could not resolve, and lists what it deliberately left unexplored. It runs
+    <em>unbounded</em> &mdash; a work with three hundred endpoints reviews all three hundred; the
+    only clock is the researcher&rsquo;s, who can stop it. Should a session die mid-read it hands
+    its partial findings to the next, and every endpoint it had already seen is kept even then. It
+    reads what the deterministic tools extracted &mdash; it never runs the work.</li>
+    <li><strong>Ask the researcher &mdash; when it is genuinely unsure.</strong> The preflight pause
+    is the shipped shape of a general capability: at any point the analyst can put a question to the
+    person. The session <strong>blocks</strong>, the human answers in the web&nbsp;UI, and it
+    <strong>resumes</strong> with that answer folded in as authority &mdash; judgement handed back
+    to a person exactly where a machine should not guess.</li>
+    <li><strong>A second opinion &mdash; an independent judge.</strong> An <strong>independent LLM
+    judge</strong>, a separate AI model from the analyst, re-evaluates the finished result. This is
+    distinct from the mechanical completion gate below: the gate checks that the read is
+    structurally <em>complete</em>; the judge checks whether the reasoning actually
+    <em>holds</em>.</li>
+    <li><strong>Done, or honestly partial.</strong> Whether the read is finished is not the model
+    grading its own homework. A mechanical gate decides it: the entry point resolved, the dependency
+    graph closed, every important part actually read, and every network endpoint either resolved or
+    flagged. Only then is it <em>done</em>; short of that it is returned as an explicit
+    <em>partial</em> &mdash; never dressed up as complete.</li>
+    <li><strong>Narrate &amp; synthesise.</strong> The findings become a plain conservator&rsquo;s
+    write-up and are projected into the three documents you take away.</li>
+  </ul>
+
+  <h2>Every endpoint accounted for</h2>
+  <p>One duty is treated as a conservation <strong>must</strong>: the analyst inventories
+  <em>every</em> internet endpoint &mdash; every web address or server the work reaches for &mdash;
+  and judges each one: is it <em>essential to the artwork</em>, mere <em>runtime noise</em>, or
+  <em>built at runtime</em> from parts? This matters because a dead backend is so often <em>why</em>
+  a work no longer runs. Some addresses are not even written out anywhere in the code &mdash; a
+  net.art piece might assemble its address on the fly from a seed host and something the visitor
+  types &mdash; and those are called out as constructed, so whoever revives the work knows a live
+  server, not just a file, has to be stood back up.</p>
+
+  <h2>What a dead server actually served</h2>
+  <p>Naming a dead address is only half the answer; the other half is <em>what it served</em>. So
+  the analyst settles that <em>during</em> the analysis, by querying the Internet Archive&rsquo;s
+  Wayback Machine &mdash; the public archive of what websites looked like at every point in the past
+  &mdash; through the shared <strong>wayback-mcp</strong>, a small companion service the analyst can
+  call, offering four read-only tools: <code>wayback_snapshots</code> (the index of every capture,
+  scoped to the work&rsquo;s own era), <code>wayback_available</code> (the capture closest to a
+  chosen moment), <code>wayback_fetch</code> (the <strong>ground truth</strong> &mdash; the archived
+  bytes and their content-type), and <code>wayback_prognosis</code> (cheap triage over a whole
+  cluster of dead URLs at once). Resolving a dead endpoint is a search-and-judge loop, not a lookup,
+  so a <strong>wayback specialist</strong> sub-agent drives these tools while the service stays dumb
+  and factual. This turns a &ldquo;this endpoint is gone&rdquo; finding into a concrete
+  <strong>revival contract</strong> that names the real format a revival must reproduce. It is
+  integral to the analysis, not a downstream add-on.</p>
+
+  <h2>What needs AI, and what doesn&rsquo;t</h2>
+  <p>The AI model is an addition, not a precondition. Without one connected, artwork-autopsy still
+  runs its whole deterministic core: it unpacks the bundle, identifies every file format, finds the
+  runtimes the work depends on, builds the run-graph, determines the entry point where the files make it clear, flags dead network
+  endpoints, and writes a complete report &mdash; the same input gives the same report every
+  time.</p>
+  <ul>
+    <li><strong>No AI needed &mdash; the facts.</strong> Unpacking, format identification, runtime
+    detection, the run-graph, a clear entry point and the dead-endpoint flags.</li>
+    <li><strong>The AI model &mdash; the interpretation.</strong> It reads those results and
+    interprets them: what the work is, which program belongs to it and which is bundled software,
+    and which archived copy of a dead server fits. A second, independent call to a model then
+    checks the assumptions made about the network.</li>
+    <li><strong>A person &mdash; the decision.</strong> A human answers the questions the analysis
+    leaves open and signs off the finding. Nothing the model proposes is applied without that.</li>
+  </ul>
+  <p>Which model is used, and from which provider, is the institution&rsquo;s choice &mdash; the
+  connection to the model is a setting, and it can point to a model running on the
+  institution&rsquo;s own machines.</p>
+
+  <div class="note"><span class="lbl">Two different things called &ldquo;wayback&rdquo;</span>
+  <strong>wayback-mcp</strong> is the archive <em>lookup</em> used here, inside the analysis, to
+  learn what a server once answered. The guest-side <strong>wayback-cache-proxy</strong> is a
+  separate thing entirely: it <em>replays</em> those captures into the running machine at revival
+  time, over on the workbench. Analysis learns the ground truth; the workbench serves it back.</div>
+
+  <div class="note"><span class="lbl">Honesty over omniscience</span> The analyst is built to say
+  what it does <em>not</em> know. Every load-bearing claim is tied to evidence you can open;
+  anything it could not read through is a plain <strong>FLAG</strong>, not a confident guess; and
+  the parts it chose not to chase are listed by name. A grounded partial answer that admits its
+  edges beats a fluent one that hides them.</div>
+</Chapter>

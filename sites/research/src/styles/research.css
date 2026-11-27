@@ -1,0 +1,38 @@
+/* research.css — only what @vmctl/theme base.css lacks for the research
+   chapters: the OS-coverage table and the small microcopy note. Everything
+   else (toc, pager, article, cover, steps, deflist, fig, note, ld-*) reuses
+   base.css. */
+
+/* operating-system coverage table (golden-images chapter) */
+table.cov {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.95rem;
+}
+table.cov th,
+table.cov td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.8rem 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+table.cov th {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+table.cov td:first-child {
+  white-space: nowrap;
+  padding-right: 1.2rem;
+}
+
+/* small print under figures/tables */
+.microcopy {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}

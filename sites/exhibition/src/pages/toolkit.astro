@@ -1,0 +1,86 @@
+---
+// Chapter 4 — ported from build_exhibition.py (slug "toolkit"); glosses added:
+// guest, traffic capture, nginx, proxy CA / trust stores, kiosk.
+import Chapter from '../components/Chapter.astro';
+---
+
+<Chapter slug="toolkit">
+  <p class="lead-cap">
+    Many historical works reach out across the network: to a server that answered in 2001, to a
+    content-delivery service that provided an image or a sound file, to an address that no longer exists. When those servers vanish, the work breaks &mdash;
+    not because its code is lost, but because the conversation it expects has no one left to answer. An
+    optional <strong>conservation toolkit</strong> lets you see that conversation, archive it while it still
+    happens, and stand in for the servers that are already gone.
+  </p>
+  <h2>See what a work reaches for</h2>
+  <p>
+    The toolkit records the network traffic of the <em>guest</em> &mdash; the artwork&rsquo;s virtual
+    machine &mdash; at the virtual network cable, and pairs it with the browser&rsquo;s own inspector, to
+    list every server and port the work touches &mdash; the forensic view that reveals which dead services a
+    piece actually depends on.
+  </p>
+  <figure class="fig">
+    <div class="frame shot">
+      <img
+        src="/figures/network-devtools.png"
+        alt="Tracing a work's live network requests — the observation that reveals which now-dead services a piece depends on."
+        loading="lazy"
+      />
+    </div>
+    <figcaption>
+      <span class="num">Figure 1.</span> Tracing a work&rsquo;s live network requests &mdash; the
+      observation that reveals which now-dead services a piece depends on.
+    </figcaption>
+  </figure>
+  <h2>Revive dead servers</h2>
+  <p>
+    An archive layer (built on mitmproxy) serves a dead server&rsquo;s responses from a local archive
+    &mdash; recording the live ones while they still answer &mdash; with a small standard web server (nginx)
+    in front to redirect requests by hostname, no special privileges needed. The work believes it is talking
+    to the historical internet; every byte comes from controlled, offline storage. A sibling project, the
+    <a href="https://github.com/zkmkarlsruhe/wayback-cache-proxy">Wayback Cache Proxy</a>, packages local
+    caching, HTTPS interception, and web-archive replay for legacy browsers.
+  </p>
+  <h2>Intercept HTTPS, and drive a black box</h2>
+  <p>
+    Some of that traffic is encrypted (HTTPS). To read it, the toolkit can silently install its own
+    certificate &mdash; the credential that lets it stand in for the original servers &mdash; into the
+    places the old system looks for trusted certificates (the Windows root store, Java&rsquo;s
+    <code>cacerts</code>, Firefox/NSS). And a single drop-in <strong>in-guest agent</strong> &mdash; one
+    small helper program, a single Windows executable that runs from XP through Windows&#160;10 &mdash;
+    exposes processes, windows, input injection, screenshots, files, the registry, and network probes over
+    the open <strong>Model Context Protocol (MCP)</strong>, so an AI agent can investigate and operate an
+    artwork from inside. A small adapter on the host combines these with the tools of the virtualization
+    software itself (screenshot, send-key, snapshots) into one endpoint.
+  </p>
+  <figure class="fig">
+    <div class="frame shot">
+      <img
+        src="/figures/agent-in-guest.png"
+        alt="An in-guest agent present on a period system — the assistant can act from inside even a 2001-era machine, over a channel the artwork can never reach."
+        loading="lazy"
+      />
+    </div>
+    <figcaption>
+      <span class="num">Figure 2.</span> An in-guest agent present on a period system &mdash; the assistant
+      can act from inside even a 2001-era machine, over a channel the artwork can never reach.
+    </figcaption>
+  </figure>
+  <h2>Prepare for unattended presentation</h2>
+  <p>
+    A presentation-hygiene panel offers toggleable, <em>reversible</em> tweaks that make a machine safe to
+    face the public in &ldquo;kiosk&rdquo; mode &mdash; locked down, full-screen, nothing but the artwork:
+    disable the screensaver, updates, and pop-ups; harden against a visitor breaking out of the work; point
+    hardcoded hostnames at the proxy &mdash; so a verified machine is ready for months on show.
+  </p>
+  <div class="note">
+    <span class="lbl">Nothing to install in the artwork</span> The whole toolkit runs in Docker, so your
+    host stays clean; the artwork itself is never modified. None of this is required reading to
+    <em>use</em> evmctl &mdash; it is here for the works that need it.
+  </div>
+  <p>
+    That is everything a conservator needs to bring a work back and keep it on show. The final two chapters
+    are optional: how the system is built, for anyone who wants to deploy or extend it, and how to get and
+    cite it.
+  </p>
+</Chapter>

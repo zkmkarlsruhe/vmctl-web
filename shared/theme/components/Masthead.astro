@@ -1,0 +1,35 @@
+---
+// Family masthead — ZKM two-tier structure (utility row with cobrand, big nav
+// bottom-right). Logo mark passed as HTML (each site has its own SVG mark).
+interface Props {
+  brand: string;
+  sub: string;
+  logoHtml: string;
+  homeHref?: string;
+  status?: string;
+}
+const { brand, sub, logoHtml, homeHref = '/', status = 'alpha' } = Astro.props;
+---
+
+<header class="masthead">
+  <div class="inner">
+    <a class="brand" href={homeHref}>
+      <Fragment set:html={logoHtml} />
+      <span>{brand}</span>
+      {status && <span class="alpha">{status}</span>}
+      <span class="sub">{sub}</span>
+    </a>
+    <div class="masthead-right">
+      <div class="masthead-utility">
+        <a
+          class="zkm-cobrand"
+          href="https://zkm.de"
+          title="An official project of ZKM | Zentrum für Kunst und Medien Karlsruhe"
+        >
+          <img src="/zkm-logo.svg" alt="ZKM | Zentrum für Kunst und Medien Karlsruhe" width="41" height="34" />
+        </a>
+      </div>
+      <nav><slot /></nav>
+    </div>
+  </div>
+</header>

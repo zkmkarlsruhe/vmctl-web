@@ -1,0 +1,85 @@
+---
+// Cover / pillar home — ported from build_exhibition.py render_cover(), opening
+// rewritten in museum language (what the tool IS, first) per marc's style rule.
+import Base from '../layouts/Base.astro';
+import { CHAPTERS } from '../chapters.mjs';
+---
+
+<Base
+  title="exhibition-vm-controller (evmctl) — showing born-digital art for months, unattended"
+  description="The exhibition-vm-controller (evmctl): self-healing virtual machines that keep historical software-based artworks running unattended in a museum, reverting to a tested snapshot on any error. ZKM Open Source, MIT."
+>
+  <main class="content">
+    <div class="cover">
+      <div class="cover-hero">
+        <div class="cover-text">
+          <p class="kicker">The exhibition part of the vmctl family</p>
+          <h1>Showing born-digital art that should have died</h1>
+          <p class="abstract">
+            The <strong>Exhibition VM Controller</strong> (evmctl) is free software that keeps historical
+            computer-based artworks running in a museum &mdash; every day, all day, with nobody standing next
+            to them. Each work lives inside a <em>virtual machine</em>: a faithful software copy of the old
+            computer it was made for, running inside a modern one. That machine is captured at a tested,
+            known-good moment, and whenever anything goes wrong &mdash; a crash, a freeze, a visitor leaving
+            it in a strange state &mdash; it returns to that moment automatically, within seconds. Built at
+            ZKM and proven over six months of daily, unattended operation. Published as
+            <strong>ZKM Open Source</strong> (MIT), on GitHub since December&#160;2025.
+          </p>
+          <p class="abstract">
+            This is also where the family&rsquo;s method, <strong>agentic restoration</strong>, deliberately
+            ends. Working out what a piece needs and getting it to run again is done next door, by AI
+            <em>agents</em> &mdash; programs that step through a task and decide for themselves what to
+            examine next &mdash; supervised by a researcher. None of that comes into the gallery. What is
+            installed for a show is the finished machine and one fixed snapshot of it; the controller only
+            watches and restores. Nothing here judges, adapts, or improvises, so the work an audience sees
+            on the last day of a run is the work that was signed off on the first.
+          </p>
+          <p class="byline">
+            Created by <strong><a href="https://zkm.de">Marc Schütze</a></strong> at
+            <strong><a href="https://zkm.de">ZKM&#160;|&#160;Center for Art and Media Karlsruhe</a></strong
+            >.<br />One member of the <a href="https://vmctl.org">vmctl</a> family &mdash; alongside the
+            research workbench and the analysis module.
+          </p>
+          <div class="cta-row">
+            <a class="start-btn" href="/problem/">Start reading</a>
+            <a class="btn-dl" href="https://research.vmctl.org/whitepaper.pdf">Read the whitepaper</a>
+          </div>
+        </div>
+        <div class="cover-fig">
+          <!-- TODO: shot D1 — gallery hardware photo (projector + concealed PC/VM, wide shot,
+               gallery lighting; needs a photo session at ZKM). Until then: the in-situ figure. -->
+          <figure class="fig">
+            <div class="frame">
+              <img
+                src="/figures/eden-insitu.jpg"
+                alt="A restored historical work running in the gallery during Choose Your Filter! at ZKM — kept alive, unattended, by the Exhibition VM Controller."
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span class="num">Figure 1.</span> A restored historical work running in the gallery during
+              <em>Choose Your Filter!</em> at ZKM &mdash; kept alive, unattended, by the Exhibition VM
+              Controller.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="path">
+        <h2>The reading path &mdash; {CHAPTERS.length} short chapters</h2>
+        <div class="grid">
+          {
+            CHAPTERS.map((c, i) => (
+              <a class="pe" href={`/${c.slug}/`}>
+                <span class="n">{i + 1}</span>
+                <span class="x">
+                  <span class="t" set:html={c.nav} />
+                  <span class="d" set:html={c.desc ?? c.title} />
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>
