@@ -19,4 +19,4 @@ python3 scripts/check_sizes.py
 ## Repo specifics
 
 - Static output only: no external CDNs, web fonts or trackers. Everything is self-hosted.
-- No artwork data (titles, artists, work images) in this repo; it holds infrastructure and project pages only.
+- Project pages may name works and artists and show work images where the project presents them. No work disks, raw autopsy data, inventory numbers or unreleased per-work research in this repo.
