@@ -112,6 +112,12 @@ a:hover { color: var(--accent-hover); text-decoration: underline; text-decoratio
   border-bottom: 1px solid var(--rule);
   background: var(--surface);
 }
+.ai-notice {
+  margin: 0; padding: 8px 32px;
+  font-family: var(--sans); font-size: 14px; line-height: 1.45; text-align: center;
+  color: var(--ink); background: var(--accent-soft); border-bottom: 1px solid var(--rule-strong);
+}
+.ai-notice a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; margin-left: 4px; }
 .masthead .inner {
   max-width: 78rem;
   margin: 0 auto;
@@ -468,6 +474,8 @@ figure.fig figcaption .num { font-weight: 700; color: var(--ink-soft); }
   margin-top: 40px;
 }
 .sitefoot .inner { max-width: 78rem; margin: 0 auto; padding: 0 32px 40px; }
+.foot-ai { font-size: 14px; color: var(--ink-soft); margin: 0 0 12px; }
+.foot-ai a { color: var(--ink); }
 .foot-legal {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
   padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);

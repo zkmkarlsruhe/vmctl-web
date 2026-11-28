@@ -1,0 +1,77 @@
+---
+// /how-this-was-made — the AI-authorship statement every masthead, footer, README and
+// the docs banner link to. One place, so the wording cannot drift between sites.
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="How this was made — vmctl"
+  description="The vmctl tools are made with and by AI: code, tests and documentation written by AI agents, verified by automated tests, a CI merge gate and a conservator in the loop."
+>
+  <main class="content hub">
+    <article class="article">
+      <p class="eyebrow">How this was made</p>
+      <h1 class="title">Made with and by AI</h1>
+      <p class="standfirst">
+        The code, the tests and the documentation of every vmctl tool were written by AI agents,
+        directed by one conservator at ZKM. Not assisted, not autocompleted. We say so at the top
+        of every page because it bears on how you should read what these tools produce.
+      </p>
+
+      <section id="who">
+        <h2>Who does what</h2>
+        <p>
+          A conservator sets every task, checks the results against real artworks and decides
+          what ships. AI agents write the code, the tests and the documentation from those tasks.
+        </p>
+      </section>
+
+      <section id="verified">
+        <h2>How it is verified</h2>
+        <ul>
+          <li>
+            <strong>Automated tests.</strong> Every change runs the test suite in CI. Tests run on
+            synthetic bytes rather than lucky fixtures, so they check the logic and not one disk
+            that happened to work.
+          </li>
+          <li>
+            <strong>A CI merge gate.</strong> A change reaches <code>main</code> only when its full
+            pipeline is green. Nothing is merged by hand around the gate.
+          </li>
+          <li>
+            <strong>A conservator in the loop.</strong> Results are checked against real artworks
+            before they count, and the conservator decides what is released.
+          </li>
+          <li>
+            <strong>Evidence, not assertions.</strong> Facts about an artwork are extracted
+            deterministically and carry their evidence, so every claim can be checked against the
+            work itself. Coverage is reported honestly, including where a walk only got halfway.
+            Formats we reverse-engineer are written down, so a finding can be re-derived by
+            someone who does not trust us.
+          </li>
+        </ul>
+      </section>
+
+      <section id="why">
+        <h2>Why</h2>
+        <p>
+          Media-art conservation has an enormous surface and a tiny workforce: every work is a
+          different decade, a different runtime, a different undocumented format. Covering that
+          by hand, at the pace works are decaying, is not something a one-person team does. The
+          comparison is not an AI-written tool against a hand-written one. It is this tool
+          against no tool, while the disks keep failing.
+        </p>
+      </section>
+
+      <section id="limits">
+        <h2>Limits</h2>
+        <p>
+          Generated code still carries generated blind spots. Anything these tools assert about
+          an artwork is a starting point for a conservator, never a verdict. The source is open
+          on <a href="https://github.com/zkmkarlsruhe">GitHub</a>, so every line can be read and
+          checked.
+        </p>
+      </section>
+    </article>
+  </main>
+</Base>

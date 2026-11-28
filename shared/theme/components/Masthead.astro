@@ -1,6 +1,8 @@
 ---
 // Family masthead — ZKM two-tier structure (utility row with cobrand, big nav
 // bottom-right). Logo mark passed as HTML (each site has its own SVG mark).
+// The AI-authorship notice sits here, in the shared masthead, so every page of every
+// site states it at the top without anyone having to add it to a new page.
 interface Props {
   brand: string;
   sub: string;
@@ -12,6 +14,11 @@ const { brand, sub, logoHtml, homeHref = '/', status = 'alpha' } = Astro.props;
 ---
 
 <header class="masthead">
+  <p class="ai-notice">
+    <strong>Made with and by AI.</strong> The code, tests and documentation were written by AI
+    agents. Verified by automated tests, a CI merge gate and a conservator in the loop.
+    <a href="https://vmctl.org/how-this-was-made/">How this was made</a>
+  </p>
   <div class="inner">
     <a class="brand" href={homeHref}>
       <Fragment set:html={logoHtml} />
